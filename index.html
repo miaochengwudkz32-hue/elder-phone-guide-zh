@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手机使用手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and tender: big, plain words, one task at a time, never scolding
+   IDEA the large-print step cards a family member makes and leaves beside the phone
+   PICTURE drawn phone screens with numbered red rings exactly where to press
+   COLOUR white paper, near-black ink, signal yellow for cover and tips, red for "press here", each chapter tab in its app's colour
+   TYPE Noto Sans SC 900 for titles, Noto Sans SC 400/700 for text
+   LAYOUT laptop: phone drawing left, numbered steps right; phone: title, drawing, steps; print: one task per A4 page */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131313);--ink:light-dark(#151515,#f2f2f2);--soft:light-dark(#555555,#b8b8b8);--line:light-dark(#dddddd,#383838);--card:light-dark(#f4f4f1,#1e1e1e);--chip:light-dark(#ffffff,#262626);--tip:light-dark(#fff1a8,#3a3200);--yel:#ffd400;--red:#e0221b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.cover{background:var(--yel);color:#141414}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px;align-items:center}
+.cover h1{font-size:clamp(42px,7vw,68px);font-weight:900}
+.cover .sub{font-size:clamp(20px,2.6vw,25px);font-weight:700;margin:18px 0 6px}
+.cover .for{font-size:19px;margin:0}
+.owner{margin-top:30px;display:grid;gap:14px;font-size:20px;font-weight:700}
+.owner div{display:flex;gap:10px;align-items:flex-end}
+.owner span{flex:1;border-bottom:3px solid #141414;height:1.6em}
+.coverph{width:min(290px,100%);justify-self:center}
+.howto .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.howto h2{font-size:clamp(28px,4vw,36px);font-weight:900;margin-bottom:14px}
+.big3{background:var(--card);border-radius:20px;padding:24px 26px}
+.big3 ol{margin:0;padding-left:1.4em;font-size:23px;font-weight:700}
+.big3 li{margin-bottom:10px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:8px}
+.toc a{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border-radius:16px;padding:12px 14px;min-height:64px;font-weight:700;font-size:20px}
+.toc a:focus-visible,.toc a:hover{outline:3px solid var(--ink)}
+.toc i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:21px}
+.toc small{display:block;font-weight:400;font-size:15px;color:var(--soft);line-height:1.3}
+.chap{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:12px solid var(--c)}
+.chap-h{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.num{flex:none;width:68px;height:68px;border-radius:18px;background:var(--c);color:#fff;font-size:36px;font-weight:900;display:grid;place-items:center}
+.chap-h h2{font-size:clamp(32px,5.5vw,48px);font-weight:900}
+.chap-h p{margin:4px 0 0;color:var(--soft);font-size:18px}
+.task{padding:30px 0;border-top:2px solid var(--line)}
+.chap-h+.task{border-top:0}
+.task h3{font-size:clamp(25px,3.6vw,32px);font-weight:900;margin-bottom:20px}
+.task h3 small{font-size:.62em;color:var(--c);margin-right:.4em}
+.tk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:start}
+.tk.two{grid-template-columns:minmax(0,1fr)}
+.tk.solo{grid-template-columns:minmax(0,1fr)}
+.figs{margin:0;display:flex;gap:18px;flex-wrap:wrap}
+.ph{width:250px;max-width:100%}
+.ph svg{display:block;width:100%;height:auto}
+.shot{display:block;width:250px;max-width:100%;height:auto;border:5px solid #1d1d1f;border-radius:24px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.tk.two .shot{width:230px}
+.fcap{font-size:15px;color:var(--soft);margin-top:6px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;font-size:21px}
+.steps li{position:relative;padding-left:54px;margin:0 0 16px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.05em;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:21px;display:grid;place-items:center}
+b.ui{display:inline-block;padding:0 .32em;margin:0 .08em;border:2px solid currentColor;border-radius:.38em;font-weight:700;line-height:1.38;background:var(--chip)}
+.tip,.warn{border-radius:16px;padding:14px 20px;margin-top:18px;font-size:19px}
+.tip{background:var(--tip)}
+.warn{border:3px solid var(--red)}
+.tip p:last-child,.warn p:last-child{margin:0}
+.plain{margin:0;padding-left:1.3em}
+.plain li{margin-bottom:10px}
+.gest,.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gest>div,.keys>div{background:var(--card);border-radius:18px;padding:16px;text-align:center}
+.gest svg,.keys svg{width:96px;height:96px;display:block;margin:0 auto 6px}
+.gest b,.keys b{display:block;font-size:23px}
+.gest span,.keys span{display:block;font-size:17px;line-height:1.5;color:var(--soft)}
+.sms{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.sms .from{font-size:15px;color:var(--soft)}
+.sms .en{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;margin:6px 0 8px}
+.sms .zh{font-size:18px;margin:0}
+.sms mark{background:#ffd9d6;color:#141414;padding:0 .15em;border-radius:3px}
+.otp{font-size:24px;letter-spacing:.08em;font-weight:700}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.flags span{font-size:15px;font-weight:700;color:#fff;background:var(--red);border-radius:99px;padding:2px 12px}
+.cut{border:3px dashed var(--ink);border-radius:18px;padding:20px 22px;margin-top:18px}
+.cut .en{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:700;line-height:1.35;margin:0 0 8px}
+.cut .zh{font-size:17px;color:var(--soft);margin:0}
+.cut .blank{display:inline-block;min-width:12em;border-bottom:2px solid currentColor}
+.cut .cuth{font-size:24px;font-weight:900;margin:0 0 10px}
+.cut .ask{margin:0 0 12px;padding-left:1.4em}
+.cut .ask li{font-size:21px;font-weight:700;line-height:1.5;margin-bottom:8px}
+.koujue.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps .opt{display:block;margin-top:10px;padding-left:16px;border-left:4px solid var(--line)}
+.prompt{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:4px 0 0 38px;font-size:16px;line-height:1.6;user-select:all}
+.koujue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 22px}
+.koujue div{background:var(--yel);color:#141414;border-radius:18px;padding:16px}
+.koujue b{display:block;font-size:30px;font-weight:900;line-height:1.1;margin-bottom:6px}
+.koujue span{font-size:17px;line-height:1.5;display:block}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:2px solid var(--line)}
+th{font-size:16px;color:var(--soft)}
+td:first-child{font-weight:700}
+.blankt td{height:58px}
+.blankt td:first-child{font-weight:400}
+.addr{margin-top:18px;display:grid;gap:14px}
+.addr div{display:flex;gap:10px;align-items:flex-end;font-weight:700}
+.addr span{flex:1;border-bottom:2px solid var(--ink);height:1.7em}
+.check{list-style:none;margin:0;padding:0}
+.check li{margin:0 0 10px}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;margin-top:5px;accent-color:#141414}
+.check h4{font-size:22px;margin:22px 0 8px}
+.foot{font-size:16px;color:var(--soft);border-top:2px solid var(--line)}
+.top{display:inline-block;margin-top:20px;font-size:17px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.ring{animation:pulse 2.2s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.5}}
+@media (max-width:820px){.tk{grid-template-columns:minmax(0,1fr)}.figs{flex-direction:column;align-items:center}.howto .wrap{grid-template-columns:minmax(0,1fr)}.koujue{grid-template-columns:repeat(2,minmax(0,1fr))}.koujue.k3{grid-template-columns:minmax(0,1fr)}.prompt{margin-left:0}}
+@media (max-width:600px){body{font-size:18px}.cover .wrap{grid-template-columns:minmax(0,1fr)}.coverph{width:min(240px,100%)}.steps{font-size:20px}.gest,.keys{grid-template-columns:minmax(0,1fr)}.gest>div,.keys>div{display:grid;grid-template-columns:72px minmax(0,1fr);text-align:left;gap:4px 12px;align-items:center}.gest svg,.keys svg{width:72px;height:72px;grid-row:span 2;margin:0}.num{width:56px;height:56px;font-size:30px}table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft);font-weight:400}}
+@page{size:letter;margin:12mm 14mm 14mm;@bottom-center{content:"第 " counter(page) " 页";font-size:13pt;font-weight:700;color:#111}}
+@media print{
+:root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#cfcfcf;--card:#f2f2ee;--chip:#fff;--tip:#fff1a8}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:15pt;line-height:1.6}
+.ring{animation:none}
+.noprint{display:none!important}
+.band,.chap{padding:0}
+.cover{min-height:248mm;display:flex;align-items:center;padding:0 10mm}
+.cover .wrap{width:100%}
+.howto{break-before:page}
+.howto .wrap{grid-template-columns:minmax(0,1fr)}
+.tocband{break-before:page}
+.chap{border-top:0;break-before:page}
+.chap-h{border-bottom:3mm solid var(--c);padding-bottom:4mm;margin-bottom:6mm}
+.task{break-before:page;border-top:0;padding:0}
+.chap-h+.task,.task.short+.task.short{break-before:auto}
+.task.short+.task.short{border-top:2px solid var(--line);padding-top:6mm;margin-top:6mm}
+.task h3{font-size:24pt;margin-bottom:6mm}
+.tk{grid-template-columns:62mm minmax(0,1fr);gap:8mm}
+.tk.two,.tk.solo{grid-template-columns:minmax(0,1fr)}
+.figs{flex-direction:row;align-items:flex-start}
+.ph{width:62mm}
+.tk.two .ph{width:56mm}
+.shot{width:54mm;border-width:1.1mm;border-radius:5mm;box-shadow:none}
+.tk.two .shot{width:44mm}
+.tk:not(.two) .figs{flex-direction:column;gap:4mm}
+.shot.coverph{width:60mm}
+.steps{font-size:18pt}
+.steps li::before{width:10mm;height:10mm;font-size:16pt}
+.tip,.warn{font-size:15pt}
+.figs,.tip,.warn,.steps li,.sms,.cut,tr,.koujue,.gest,.keys{break-inside:avoid}
+.toc a{min-height:auto}
+table{font-size:12.5pt;line-height:1.45}
+th,td{padding:2mm 2mm}
+.blankt td{height:14mm}
+.check input{width:7mm;height:7mm}
+}
+</style>
+</head>
+<body>
+
+<header class="band cover" id="top">
+ <div class="wrap">
+  <div>
+   <h1>我的手机使用手册</h1>
+   <p class="sub">大字版 · 一页只学一件事</p>
+   <p class="for">谷歌 Pixel 8a · 打电话 · 微信 · 短信 · ChatGPT · YouTube</p>
+   <div class="owner">
+    <div>这本手册属于：<span></span></div>
+    <div>有问题打给：<span></span></div>
+   </div>
+  </div>
+  <img class="shot coverph" src="img/cover.png" alt="奶奶手机的主屏幕">
+ </div>
+</header>
+
+<section class="band howto">
+ <div class="wrap">
+  <div>
+   <h2>怎么用这本手册</h2>
+   <ul class="plain">
+    <li>一页只学一件事。先看图，再照着下面的步骤一步一步做。</li>
+    <li>图上的<b>红圈</b>就是要用手指点的地方。红圈上的数字，就是第几步。</li>
+    <li>手机点不坏。点错了、不知道在哪了，就按屏幕最下面中间的<b>圆点 ●</b>，回到主屏幕重新来。</li>
+    <li>学不会别着急，打电话问家人。家人电话写在第 11 章。</li>
+    <li>图是画出来的示意图，和您手机上的样子可能有一点不同，看清按钮上的字就行。</li>
+   </ul>
+   <p class="tip"><b>给家人：</b>请先看最后的「给家人的设置清单」，把手机设置好，再把手机和这本手册交给老人。</p>
+  </div>
+  <div class="big3">
+   <h2>三句话记牢</h2>
+   <ol>
+    <li>不认识的电话，不接。</li>
+    <li>谁要验证码、密码，都不给。</li>
+    <li>谁让你转钱、买礼品卡，先挂电话，问家人。</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<nav class="band tocband" aria-label="目录">
+ <div class="wrap">
+  <h2 style="font-size:clamp(28px,4vw,36px);font-weight:900">目录</h2>
+  <div class="toc">
+   <a href="#basics" style="--c:#3b4453"><i>1</i><span>手机基础<small>开机、按键、放大字、拍照、手写</small></span></a>
+   <a href="#calls" style="--c:#0f6f8a"><i>2</i><span>打电话<small>接电话、打给家人、拦骚扰</small></span></a>
+   <a href="#google" style="--c:#5b45c4"><i>3</i><span>语音助手和搜索<small>对手机说话查东西</small></span></a>
+   <a href="#wechat" style="--c:#07a35a"><i>4</i><span>微信<small>视频、语音、照片、朋友圈</small></span></a>
+   <a href="#sms" style="--c:#1f63d6"><i>5</i><span>短信<small>回短信、验证码、骗子短信</small></span></a>
+   <a href="#chatgpt" style="--c:#1b1b1b"><i>6</i><span>ChatGPT<small>问问题、拍照问、当翻译、辨真假</small></span></a>
+   <a href="#youtube" style="--c:#d81f1f"><i>7</i><span>YouTube<small>找视频、字幕、认出坏广告</small></span></a>
+   <a href="#scams" style="--c:#b3261e"><i>8</i><span>防诈骗<small>常见骗局、看教学视频要注意</small></span></a>
+   <a href="#sos" style="--c:#b3261e"><i>9</i><span>紧急求助<small>911、紧急求救</small></span></a>
+   <a href="#help" style="--c:#3b4453"><i>10</i><span>手机出问题怎么办<small>没声音、卡住、黑屏</small></span></a>
+   <a href="#family" style="--c:#3b4453"><i>11</i><span>家人和重要电话<small>请家人填写</small></span></a>
+   <a href="#setup" style="--c:#7a7a7a"><i>附</i><span>给家人的设置清单<small>交给老人前先设好</small></span></a>
+  </div>
+ </div>
+</nav>
+
+<!-- 1 手机基础 -->
+<section class="chap" id="basics" style="--c:#3b4453">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">1</div><div><h2>手机基础</h2><p>先认识按键和手指怎么点</p></div></header>
+
+ <article class="task">
+  <h3><small>1.1</small>认识手机上的按键</h3>
+  <div class="tk">
+   <figure class="figs"><div class="ph" data-m="buttons"></div></figure>
+   <div>
+    <ul class="plain">
+     <li>手机右边，上面短的是<b>电源键</b>：按一下，屏幕亮起来或者黑掉。</li>
+     <li>右边下面长的是<b>音量键</b>：按上半边声音变大，按下半边声音变小。</li>
+     <li>手机最下边的小口是<b>充电口</b>，插充电线。</li>
+     <li>屏幕下方有<b>指纹</b>位置，手指按上去就能打开手机。</li>
+    </ul>
+    <p class="tip"><b>记住：</b>电源键「按一下」和「按住不放」作用不一样，后面会讲。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>1.2</small>手指怎么点</h3>
+  <div class="gest">
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30" fill="rgba(224,34,27,.15)" stroke="#e0221b" stroke-width="5"/><circle cx="60" cy="60" r="10" fill="#e0221b"/></svg><b>点一下</b><span>手指轻轻碰一下屏幕，马上抬起来。打开 App、按按钮都用它。</span></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="40" fill="none" stroke="#e0221b" stroke-width="3" stroke-dasharray="7 6"/><circle cx="60" cy="60" r="28" fill="rgba(224,34,27,.15)" stroke="#e0221b" stroke-width="5"/><text x="60" y="68" font-size="22" font-weight="700" text-anchor="middle" fill="#e0221b">2秒</text></svg><b>按住</b><span>手指按着不动，等 1～2 秒再松开。发微信语音、存照片会用到。</span></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><line x1="60" y1="100" x2="60" y2="30" stroke="#e0221b" stroke-width="7" stroke-linecap="round"/><path d="M40 42 60 16 80 42z" fill="#e0221b"/><circle cx="60" cy="100" r="13" fill="rgba(224,34,27,.2)" stroke="#e0221b" stroke-width="4"/></svg><b>滑动</b><span>手指按着屏幕往上、下、左、右移动。翻页、看更多内容用它。</span></div>
+  </div>
+  <p class="tip"><b>小窍门：</b>用指肚点，不要用指甲。看照片字太小，两根手指放在屏幕上慢慢分开，就能放大。</p>
+ </article>
+
+ <article class="task">
+  <h3><small>1.3</small>屏幕最下面的三个按键</h3>
+  <div class="keys">
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="10" width="100" height="100" rx="24" fill="#2a2b2e"/><path d="M76 34 40 60l36 26z" fill="#fff"/></svg><b>返回 ◀</b><span>回到上一步。</span></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="10" width="100" height="100" rx="24" fill="#2a2b2e"/><circle cx="60" cy="60" r="22" fill="#fff"/></svg><b>主屏幕 ●</b><span>不管在哪个画面，按它就回到主屏幕。</span></div>
+   <div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="10" width="100" height="100" rx="24" fill="#2a2b2e"/><rect x="40" y="40" width="40" height="40" rx="5" fill="none" stroke="#fff" stroke-width="6"/></svg><b>最近 ■</b><span>看刚才打开过的 App，平时用不到。</span></div>
+  </div>
+  <p class="warn"><b>迷路了就按中间的圆点 ●。</b>回到主屏幕，什么都不会丢。</p>
+ </article>
+
+ <article class="task">
+  <h3><small>1.4</small>打开屏幕、锁上屏幕</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/lock.png" alt="锁屏画面" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>按一下右边的<b>电源键</b>，屏幕亮起来。</li>
+     <li>手指从屏幕下边往上滑。</li>
+     <li>把手指按在屏幕下方的<b>指纹位置</b>上（图里 ③ 那个圆），或者输入密码，手机就打开了。屏幕上写「无法识别」，就换个角度再按一次，或者输密码。</li>
+    </ol>
+    <p class="tip"><b>用完了：</b>按一下电源键，屏幕黑了就锁好了。不按也没关系，过一会儿会自己黑屏。忘了密码就问家人。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task short">
+  <h3><small>1.5</small>开机、关机、重启</h3>
+  <div class="tk solo"><div>
+   <ul class="plain">
+    <li><b>开机：</b>按住电源键 3 秒，看到 <b>Google</b> 字样就松手，等一会儿。</li>
+    <li><b>关机：</b>同时按住<b>电源键</b>和<b>音量键的上半边</b>，屏幕上出现菜单，点 <b class="ui">关机</b>。</li>
+    <li><b>重启：</b>在同一个菜单里点 <b class="ui">重启</b>。手机卡、反应慢的时候重启一次就好。</li>
+   </ul>
+   <p class="warn">这个菜单里还有一个<b>红色的「紧急呼叫」</b>，别点，点了会打 911。不想关机了，点一下菜单外面的空白处就收起来。</p>
+   <p class="tip"><b>注意：</b>只按住电源键不放，会叫出语音助手 Gemini（第 3 章），不是关机。平时不用关机，每天充电就行。</p>
+  </div></div>
+ </article>
+
+ <article class="task short">
+  <h3><small>1.6</small>充电</h3>
+  <div class="tk solo"><div>
+   <ul class="plain">
+    <li>充电线一头插手机最下边的充电口，一头插充电头，再插到墙上的插座。充电口正反都能插。</li>
+    <li>屏幕右上角的电池图标显示还剩多少电。</li>
+    <li>每天晚上睡觉前充电。电不多了，手机会提醒。</li>
+    <li>用家人给的充电器，不用来路不明的。</li>
+   </ul>
+  </div></div>
+ </article>
+
+ <article class="task">
+  <h3><small>1.7</small>调声音、调亮度、连 Wi-Fi</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/quick.png" alt="从上往下滑出的开关" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>手指从屏幕<b>最上边</b>往下滑，再往下滑一次，就能看到所有开关。</li>
+     <li>左右拖动最上面的长条：往右屏幕更亮，往左更暗。</li>
+     <li>看 <b class="ui">WLAN</b> 那个开关：下面写着家里网络的名字，就是连上 Wi-Fi 了。家人帮您连过一次，以后会自动连上。</li>
+     <li>弄好了，按最下面的 <b>◀ 返回</b> 收起来。</li>
+    </ol>
+    <p class="tip"><b>声音：</b>按右边的音量键调大调小。看视频时调的是视频声音，打电话时调的是听筒声音。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>1.8</small>把字放大</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/font1.png" alt="设置里的显示和触控" loading="lazy"><img class="shot" src="img/font2.png" alt="字体大小和显示大小" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点齿轮图案的 <b class="ui">设置</b>。</li>
+     <li>点 <b class="ui">显示和触控</b>。</li>
+     <li>点 <b class="ui">显示大小和文字</b>。</li>
+     <li>点 <b class="ui">字体大小</b> 右边的 <b>＋</b>，字就变大；点 <b>−</b> 变小。</li>
+     <li><b class="ui">显示大小</b> 也点一下 <b>＋</b>，按钮和图标也会变大。</li>
+    </ol>
+    <p class="tip">点完马上就能看到变化，看着舒服就停。弄乱了，点最下面的「重置」。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>1.9</small>拍照、看照片</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/camera.png" alt="相机画面" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">相机</b>。</li>
+     <li>对准要拍的东西，点下面<b>白色大圆圈</b>，听到「咔嚓」就拍好了。</li>
+     <li>点左下角的<b>小方图</b>，看刚拍的照片。手指左右滑，看上一张、下一张。</li>
+    </ol>
+    <p class="tip"><b>小窍门：</b>拍不清楚，先在屏幕上点一下要拍的东西，再按白圆圈。想看以前所有的照片，在主屏幕点 <b class="ui">相册</b>。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>1.10</small>用手写打字</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/handwrite.png" alt="手写板" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点要写字的地方，比如微信、短信下面的输入框。屏幕下面会出现手写板。</li>
+     <li>用手指在手写板上写字。字写大一点，一个字写完停一下。</li>
+     <li>手写板上面那一排会出来几个字，点您要写的那个。</li>
+     <li>写错了，点 <b>⌫</b> 删掉一个字。</li>
+    </ol>
+    <p class="tip">微信、短信、ChatGPT、搜索框，写字都是这样。写好了，点输入框旁边的「发送」。</p>
+    <p class="tip"><b>手写板不见了、变成了字母键盘：</b>点屏幕右下角的<b>地球图标</b>，换回「手写」。</p>
+    <p class="tip"><b>嫌写字慢：</b>点输入框里的小麦克风，直接说话，说的话会变成字（第 4.6 页）。</p>
+   </div>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 2 打电话 -->
+<section class="chap" id="calls" style="--c:#0f6f8a">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">2</div><div><h2>打电话</h2><p>用手机自带的「电话」</p></div></header>
+
+ <article class="task">
+  <h3><small>2.1</small>接电话、挂电话</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/incoming.png" alt="来电时的整屏画面" loading="lazy"><img class="shot" src="img/incoming_banner.png" alt="正在用手机时来电的小框" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>电话响了，屏幕上显示是谁打来的。是家人就点绿色的 <b class="ui">接听</b>。</li>
+     <li>不想接，点红色的 <b class="ui">拒接</b>。</li>
+     <li>说完了，点屏幕下面红色的长按钮挂断。</li>
+    </ol>
+    <p class="tip"><b>正在用手机时来电：</b>屏幕最上面会弹出一个小框（第二张图），有三个按钮：<b>绿色是接听，红色是拒接，中间蓝色的别点</b>，点了会让手机用英文替您接。按钮上的字可能看不全，看颜色就行。</p>
+    <p class="tip">「有紧急情况吗？」「发信息」这两个小按钮也别点，只点绿色或红色。</p>
+    <p class="tip">打电话时屏幕黑了是正常的：脸贴着手机会自动黑屏，拿开就亮。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>2.2</small>给家人打电话</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/phonehome.png" alt="电话的主屏幕" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">电话</b>。</li>
+     <li>在最上面一排「常用联系人」，点家人的头像，就直接打出去了。</li>
+     <li>等对方接。</li>
+    </ol>
+    <p class="tip">家人已经把自己存在最上面这一排「常用联系人」，点头像就直接打出去。下面一行一行的是最近打过、接过的电话：点这一行<b>右边的电话图标</b>就能打回去；点名字会打开这个人的页面，再点 <b class="ui">打电话</b>。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>2.3</small>拨一个电话号码</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/keypad.png" alt="拨号键盘" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开电话，点最下面的 <b class="ui">拨号键盘</b>。</li>
+     <li>按号码。按错了，点右上角的删除键。美国的电话号码一般是 10 位数。</li>
+     <li>点绿色的 <b class="ui">拨打电话</b>，就打出去了。</li>
+    </ol>
+    <p class="tip">拨号盘上面会出现「建议的联系人」，要打的人在里面，直接点他也行。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>2.4</small>打电话时：开免提、挂断</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/incall.png" alt="打电话时的画面" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>听不清，点 <b class="ui">免提</b>。声音从手机外面放出来，不用贴着耳朵。</li>
+     <li>说完了，点下面红色的长按钮挂断。</li>
+    </ol>
+    <p class="tip">声音还是小，按右边的音量键上半边调大。对方说听不见您：看看是不是点了 <b class="ui">静音</b>，再点一下就好。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>2.5</small>不认识的电话怎么办</h3>
+  <div class="tk">
+   <figure class="figs"><div class="ph" data-m="incoming" data-hl="spam"></div></figure>
+   <div>
+    <ol class="steps">
+     <li>屏幕上是红色的「疑似骚扰电话」，直接点 <b class="ui">拒接</b>。</li>
+    </ol>
+    <ul class="plain">
+     <li>不认识的号码、英文名字、「未知号码」：可以不接。真有事的人会再找家人。</li>
+     <li>接了以后是英文录音，或者有人说中文，自称「大使馆」「领事馆」「警察」「快递」：<b>马上挂断</b>。</li>
+     <li>家人帮您开了骚扰电话过滤：已知的骚扰电话会被手机自动挡掉，不会响。</li>
+    </ul>
+    <p class="warn">更多骗局看第 8 章「防诈骗」。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task short">
+  <h3><small>2.6</small>把骚扰电话拉黑</h3>
+  <div class="tk solo"><div>
+   <ol class="steps">
+    <li>打开电话，在 <b class="ui">主屏幕</b> 的通话记录里，点那个号码。</li>
+    <li>往下滑，点红色的 <b class="ui">屏蔽并举报垃圾内容</b>。</li>
+    <li>点 <b class="ui">屏蔽</b>。以后这个号码的电话和短信都进不来了。</li>
+   </ol>
+   <p class="tip">不小心拉黑了家人，告诉家人帮您取消。</p>
+  </div></div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 3 Gemini -->
+<section class="chap" id="google" style="--c:#5b45c4">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">3</div><div><h2>语音助手和搜索</h2><p>对着手机说中文，它帮您查</p></div></header>
+
+ <article class="task">
+  <h3><small>3.1</small>叫语音助手 Gemini</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/gemini.png" alt="问问 Gemini 的框" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>按住右边的<b>电源键</b>不放，大约 1 秒，屏幕下面出现「问问 Gemini」的框。</li>
+     <li>直接用中文说话。没反应，就点框里的<b>麦克风</b>再说。</li>
+     <li>它会用字或声音回答您。</li>
+    </ol>
+    <p class="tip"><b>可以这样说：</b>「明天天气怎么样？」「打电话给女儿」「设一个明天早上 7 点的闹钟」「晚上 8 点提醒我吃药」</p>
+    <p class="warn">急事别用它，直接打 911（第 9 章）。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>3.2</small>用谷歌搜东西</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/home_mic.png" alt="主屏幕下面的搜索框" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>主屏幕下面有一个长长的搜索框，点右边的<b>麦克风</b>。想写字，就点搜索框，用手写板写（第 1.10 页）。</li>
+     <li>说您想查的，比如「附近的中国超市」「今天波士顿多少度」。</li>
+     <li>点一条结果来看。</li>
+    </ol>
+    <p class="tip"><b>网页是英文看不懂：</b>浏览器会问要不要翻译，点 <b class="ui">中文</b>。还看不懂，就截图问 ChatGPT（第 6 章）。</p>
+   </div>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 4 微信 -->
+<section class="chap" id="wechat" style="--c:#07a35a">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">4</div><div><h2>微信</h2><p>和家人视频、发语音、看照片</p></div></header>
+
+ <article class="task">
+  <h3><small>4.1</small>认识微信</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/wx_home.png" alt="微信首页" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">微信</b>，再点家人的名字，就打开了和他的聊天。</li>
+    </ol>
+    <ul class="plain">
+     <li>头像上的红色数字：有几条新消息没看。</li>
+     <li>最下面四个按钮：<b class="ui">WeChat</b> 聊天，<b class="ui">通讯录</b> 所有朋友，<b class="ui">发现</b> 朋友圈在这里，<b class="ui">我</b> 自己的设置。</li>
+     <li>家人发来的字看不清：<b>点一下那条字</b>，手机会念给您听。</li>
+    </ul>
+    <p class="warn">这本手册不教红包和转账。有人在微信上找您要钱、借钱，哪怕是熟人的头像，也先打视频或电话问清楚。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.2</small>接家人的视频电话</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/wx_call_in.png" alt="微信视频来电" loading="lazy"><img class="shot" src="img/wx_in_call.png" alt="微信视频通话中" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>听到微信铃声，屏幕上出现家人的头像和「邀请你视频通话」。</li>
+     <li>点右边<b>绿色的摄像机按钮</b>接听。</li>
+     <li>说完了，点<b>红色的按钮</b>挂断。</li>
+    </ol>
+    <p class="tip">手机锁着也能接。通话时点一下屏幕，会出现按钮；点右下角<b>带箭头的相机图标</b>，可以让家人看您那边的东西。在外面没连 Wi-Fi，视频会用手机流量。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.3</small>给家人打视频电话</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/wx_plus.png" alt="聊天里点加号以后" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开和家人的聊天，点右下角的 <b class="ui">⊕</b>。</li>
+     <li>点 <b class="ui">视频通话</b>（能看见脸），或者 <b class="ui">语音通话</b>（只听声音）。</li>
+     <li>等对方接。不打了，点红色的 <b class="ui">挂断</b>。</li>
+    </ol>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.4</small>发语音</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/wx_voice.png" alt="按住说话" loading="lazy"><img class="shot" src="img/wx_voice_rec.png" alt="正在录语音" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开聊天，点左下角圆圈里的<b>声音图标</b>。</li>
+     <li>按住 <b class="ui">按住 说话</b> 不松手，对着手机说。</li>
+     <li>说完松开手，语音就发出去了。</li>
+    </ol>
+    <p class="tip"><b>说错了不想发：</b>手指先别松开，滑到左边的 <b class="ui">取消</b> 再松手。滑到右边的「转文字」，会把您说的话变成字再发。</p>
+    <p class="tip">想换回写字，再点一下左下角的小键盘图标。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.5</small>听语音、把语音变成字</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/wx_totext.png" alt="语音旁边的转文字" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点一下家人发来的语音条，就能听。</li>
+     <li>听不清，点语音条右边的 <b class="ui">转文字</b>，语音下面会出现文字。</li>
+    </ol>
+    <p class="tip">也可以<b>按住</b>语音条，在弹出的黑色菜单里点「转文字」。声音小，按右边的音量键调大。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task short">
+  <h3><small>4.6</small>说话变成字</h3>
+  <div class="tk solo"><div>
+   <ol class="steps">
+    <li>打开聊天，点下面<b>输入框里右边的小麦克风</b>。</li>
+    <li>对着手机说话，说的话会变成字。</li>
+    <li>点 <b class="ui">发送</b>。</li>
+   </ol>
+   <p class="tip">想自己写字，就用手写板（第 1.10 页）。</p>
+  </div></div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.7</small>发照片和视频</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/wx_photo.png" alt="选照片的画面" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开聊天，点右下角的 <b class="ui">⊕</b>。</li>
+     <li>点 <b class="ui">相册</b>。</li>
+     <li>点照片上的<b>圆圈</b>选中它，可以选好几张。</li>
+     <li>点右下角的 <b class="ui">发送</b>。</li>
+    </ol>
+    <p class="tip"><b>现拍现发：</b>第 2 步点 <b class="ui">拍摄</b>：点一下白圆圈是拍照，按住是录视频，拍好点 ✓。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.8</small>保存家人发来的照片</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/wx_save.png" alt="点开照片后的按钮" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点聊天里的照片，照片会变大。</li>
+     <li>点下面<b>第二个圆按钮（向下的箭头）</b>。照片就存到手机的「相册」里了。</li>
+    </ol>
+    <p class="tip">在聊天里直接按住照片，菜单里没有「保存」，要先点开。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>4.9</small>看朋友圈</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/wx_find.png" alt="发现页" loading="lazy"><img class="shot" src="img/wx_moments.png" alt="朋友圈里的赞和评论" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点最下面的 <b class="ui">发现</b>。</li>
+     <li>点 <b class="ui">朋友圈</b>。</li>
+     <li>手指往上滑，看家人和朋友发的照片。点照片能放大。</li>
+     <li>想点赞：点那一条右下角的 <b class="ui">··</b>，再点 <b class="ui">赞</b>。</li>
+    </ol>
+    <p class="warn">朋友圈和群里「保证赚钱」「免费领东西」「神药」的广告，都别信。</p>
+   </div>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 5 短信 -->
+<section class="chap" id="sms" style="--c:#1f63d6">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">5</div><div><h2>短信</h2><p>手机自带的「信息」</p></div></header>
+
+ <article class="task">
+  <h3><small>5.1</small>看短信、回短信</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/sms_chat.png" alt="短信对话" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">信息</b>。</li>
+     <li>点一条消息打开它。</li>
+     <li>点下面的输入框，在手写板上写字（第 1.10 页）。</li>
+     <li>写好了，点右边的<b>发送</b>按钮。</li>
+    </ol>
+    <p class="tip">输入框右边的大麦克风，是<b>录一段语音</b>发出去，对方收到的是录音，不是字。</p>
+    <p class="tip"><b>看不懂的英文短信：</b>下面有时会自动出现中文，有就看中文。没有的话，按住那条短信，点上面的「复制」，打开 ChatGPT，按住输入框点「粘贴」，再加一句「翻译成中文」发出去。也可以截图发给家人：同时按一下<b>电源键</b>和<b>音量键下半边</b>。<b>不认识的短信，里面的链接一律别点。</b></p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>5.2</small>验证码短信</h3>
+  <div class="tk solo"><div>
+   <div class="sms">
+    <div class="from">短信 · 22395</div>
+    <p class="en">Your verification code is <span class="otp">382916</span>. Don't share it with anyone.</p>
+    <p class="zh">意思是：您的验证码是 382916，不要告诉任何人。</p>
+   </div>
+   <ul class="plain">
+    <li>验证码是一串数字，通常 6 位。只有<b>您自己正在登录</b>的时候才有用。</li>
+    <li>您没在登录，却收到验证码：可能有人在冒用您的账号。不理它，告诉家人。</li>
+    <li><b>任何人</b>打电话、发微信找您要验证码，不管说自己是银行、客服、警察，还是朋友，都是骗子。不给。</li>
+   </ul>
+  </div></div>
+ </article>
+
+ <article class="task">
+  <h3><small>5.3</small>用短信发照片</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/sms_plus.png" alt="短信里点加号以后" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开和家人的短信。</li>
+     <li>点输入框左边的 <b class="ui">⊕</b>。</li>
+     <li>点 <b class="ui">图库</b>，再点要发的照片。</li>
+     <li>点<b>发送</b>按钮。</li>
+    </ol>
+    <p class="tip">家人有微信的话，用微信发照片更清楚（第 4 章）。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>5.4</small>认出骗子短信</h3>
+  <div class="tk solo"><div>
+   <div class="sms">
+    <div class="from">+1 (402) 555-0186</div>
+    <p class="en">USPS: Your package is on hold due to an incomplete address. Update within 12 hours: <mark>usps-redeliver-help.top</mark></p>
+    <p class="zh">意思：「邮局：您的包裹地址不全被扣住了，12 小时内点链接更新。」<b>假的。</b></p>
+    <div class="flags"><span>陌生号码</span><span>催得很急</span><span>让您点链接</span></div>
+   </div>
+   <div class="sms">
+    <div class="from">+1 (318) 555-0142</div>
+    <p class="en">E-ZPass: You have an unpaid toll of $4.15. Pay now to avoid a $50 late fee: <mark>ezpass-tollpay.info</mark></p>
+    <p class="zh">意思：「过路费没交，马上付，不然罚 50 美元。」<b>假的。</b></p>
+    <div class="flags"><span>要钱</span><span>吓唬罚款</span><span>让您点链接</span></div>
+   </div>
+   <div class="sms">
+    <div class="from">+1 (202) 555-0177</div>
+    <p class="zh" style="font-size:19px">【中国驻美大使馆】您有一份重要文件未领取，逾期将影响您的护照。详情请回复 1。</p>
+    <p class="zh"><b>假的。</b>使领馆不会这样发短信、打电话。</p>
+    <div class="flags"><span>冒充官方</span><span>吓唬您</span><span>让您回复</span></div>
+   </div>
+   <p class="warn"><b>收到这样的短信：不点、不回、删掉。</b>拿不准就截图给家人看。</p>
+   <p class="tip"><b>医院、药房发来的预约提醒是真的</b>，比如麻省总医院（MGB）的短信，别删。里面要您填信息、付钱的，先问家人。</p>
+  </div></div>
+ </article>
+
+ <article class="task short">
+  <h3><small>5.5</small>屏蔽、举报骗子短信</h3>
+  <div class="tk solo"><div>
+   <ol class="steps">
+    <li>在「信息」的列表里，<b>按住</b>那条短信。</li>
+    <li>点右上角的 <b>⋮</b>，再点 <b class="ui">屏蔽</b>。</li>
+    <li>勾着「举报为垃圾信息」，点 <b class="ui">是</b>。以后这个号码的短信和电话都进不来了。</li>
+   </ol>
+   <p class="tip">手机会自动把可疑的短信放进「垃圾内容和已屏蔽对话」。看到「可能是诈骗」的提醒，直接删掉。</p>
+  </div></div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 6 ChatGPT -->
+<section class="chap" id="chatgpt" style="--c:#1b1b1b">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">6</div><div><h2>ChatGPT</h2><p>会说中文的智能助手：问问题、看照片、当翻译、辨真假</p></div></header>
+
+ <article class="task short">
+  <h3><small>6.1</small>ChatGPT 是什么</h3>
+  <div class="tk solo"><div>
+   <ul class="plain">
+    <li>用中文跟它说话或者写字，它用中文回答。</li>
+    <li>它能回答问题、讲故事、翻译英文、看照片帮您解释。</li>
+    <li>看到让人生气、害怕的视频，可以问它是真是假（第 6.5 页）。</li>
+    <li><b>它有时会说错。</b>看病、钱、法律的大事，要问医生和家人。</li>
+   </ul>
+   <p class="warn"><b>不要告诉它：</b>密码、验证码、银行卡号、社安号（SSN）。</p>
+   <p class="warn">「<b>获取 Plus</b>」「升级」是要钱的，别点。提示次数用完了也别买，等一会儿或者明天再用。</p>
+  </div></div>
+ </article>
+
+ <article class="task">
+  <h3><small>6.2</small>跟它说话</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/gpt_home.png" alt="ChatGPT 首页" loading="lazy"><img class="shot" src="img/gpt_voice.png" alt="ChatGPT 语音对话中" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">ChatGPT</b>。</li>
+     <li>点输入框最右边的蓝色圆按钮（里面是几条竖线）。</li>
+     <li>直接用中文说话。说完停一下，它就用声音回答您，说的话也会显示成字。</li>
+     <li>不聊了，点右下角<b>黑色的 ✕</b>。</li>
+    </ol>
+    <p class="tip">✕ 旁边带斜线的麦克风是<b>静音</b>，点了它就听不见您说话；不小心点了，再点一下。</p>
+    <p class="tip"><b>可以这样问：</b>「高血压吃饭要注意什么？」「红烧肉怎么做？」「给我讲个故事」「这句英文怎么说：我要看医生」。它说太快，就说「请说慢一点」。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>6.3</small>拍照问它</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/gpt_plus.png" alt="ChatGPT 加号菜单" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>打开 ChatGPT。</li>
+     <li>点左下角的 <b class="ui">＋</b>。</li>
+     <li>点 <b class="ui">拍照</b>，对准东西拍照，拍好点确定。</li>
+     <li>在输入框里说，或者用手写板写，比如「这是什么药？一天吃几次？」</li>
+     <li>点右边的发送箭头。</li>
+    </ol>
+    <p class="tip"><b>可以拍：</b>药盒、说明书、英文信、路牌、超市的东西、看不懂的账单。</p>
+    <p class="warn">药怎么吃，最后以医生和药剂师说的为准。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>6.4</small>让它当翻译</h3>
+  <div class="tk solo"><div>
+   <ol class="steps">
+    <li>打开 ChatGPT，点最右边的蓝色圆按钮，开始说话。</li>
+    <li>先对它说：「请你当我的翻译。我说中文，你翻成英文说给对方听；对方说英文，你翻成中文告诉我。」</li>
+    <li>把手机放在你们中间，轮流说话。</li>
+   </ol>
+   <p class="tip"><b>看英文信：</b>拍照以后问「这封信说了什么？我需要做什么？是不是骗局？」信上有社安号、银行账号的地方，拍照前用手挡住。要交钱的信，先给家人看。</p>
+   <div class="cut">
+    <p class="en">Hello! I only speak Mandarin Chinese. Please speak to my phone. It will translate for me. Thank you!</p>
+    <p class="zh">剪下来带在身上。和不会中文的人说话时，把这张卡给对方看。意思是：您好，我只会说普通话，请对着我的手机说话，它会帮我翻译，谢谢。</p>
+   </div>
+  </div></div>
+ </article>
+
+ <article class="task">
+  <h3><small>6.5</small>看到让人生气、害怕的视频，先问问 ChatGPT</h3>
+  <p>YouTube 和微信上，有很多视频专门让人生气、害怕、着急，讲政治和讲养生的特别多。气多了伤身体。看完心里不踏实，先别急着信，也别急着转发。先问自己三句：</p>
+  <div class="koujue k3">
+   <div><b>谁说的？</b><span>是正规的报纸、医院、政府，还是不认识的人？</span></div>
+   <div><b>有证据吗？</b><span>只有一张图、一段话，还是有能查到的来源？</span></div>
+   <div><b>想让我干嘛？</b><span>让我生气、害怕、赶紧转发，还是买东西？</span></div>
+  </div>
+  <ol class="steps">
+   <li>打开 ChatGPT。下面两种问法都行，哪种顺手用哪种：
+    <span class="opt"><b>说话变成字：</b>点下面输入框里的小<b>麦克风</b>，把要问的说出来，说完点发送。回答是文字，留在屏幕上，可以慢慢看，也能截图给家人。</span>
+    <span class="opt"><b>跟它对话：</b>点输入框最右边的<b>蓝色圆按钮</b>（里面是几条竖线），像打电话一样跟它说，它用声音回答。</span>
+   </li>
+   <li>把视频说了什么，用自己的话讲给它听。它看不了视频本身。</li>
+   <li>它先用一两句话回答。想知道更多，说「详细说说」，或者照着下面的提问卡，一句一句问它。最近才发生的事，加一句「请上网查一下」。</li>
+  </ol>
+  <p class="tip"><b>也让它挑您的毛病：</b>问「我这么想对不对？帮我挑挑毛病。」它不是跟您吵架，是帮您多想一层。</p>
+  <p class="tip"><b>它也会错。</b>所以要问「你有几分把握？可能错在哪？」。钱、看病吃药的大事，最后问家人和医生。</p>
+  <p class="tip"><b>跟自己想法不一样的，也听一听。</b>刷到的视频跟您平时想的正好相反，不管它说国内好，还是说国内不好，先别生气。想一想：他为什么这么想？他说的有没有一两句在理？可以问 ChatGPT：「说这话的人，理由是什么？哪些有道理，哪些站不住？」多听一种说法不吃亏，听完自己拿主意。跟家人朋友意见不一样，也是先听完，不吵架。</p>
+  <p class="tip"><b>YouTube 会越推越偏。</b>您看什么，它就推更多一样的。老看一边的，就只听得到一边的话。偶尔也看看别的。总让您上火的频道，点视频标题右边的 ⋯，选「不要推荐此频道」（第 7.7 页）。</p>
+  <p class="tip"><b>国际大事，看看就好。</b>打仗、选举这些大事，专家也常常猜错。咱们管不了的事，少操点心，身体要紧。每天定一个时间看新闻，睡前不看。</p>
+  <p class="tip"><b>小心「AI 做的」视频。</b>已经去世的名人，比如讲易经、讲中医的老先生，又出了新视频；或者频道名字后面写着「AI」：多半是用 AI 仿他的样子和声音做的，或者把旧视频剪来剪去。里面的养生方子、「千万别去」「千万别吃」这类话，更别信。拿不准就问 ChatGPT：「这个人还在世吗？这个视频是不是 AI 做的？」</p>
+  <p class="warn">看完心里堵、手发抖、觉得血压高：先把视频关掉，喝口水，出去走走，给家人打个电话。睡前别看这种视频。</p>
+  <div class="cut">
+   <p class="cuth">问 ChatGPT 提问卡</p>
+   <ol class="ask">
+    <li>「我刚看了个视频，说……。这是真的吗？哪些是事实，哪些是夸大？」</li>
+    <li>「这个视频是不是故意让人生气、害怕？用了什么手法？」</li>
+    <li>「另一边的人会怎么说？他们的理由是什么？」</li>
+    <li>「这件事接下来有几种可能？各有多大可能？」</li>
+    <li>「你有几分把握？你可能错在哪？」</li>
+    <li>「我这么想对不对？帮我挑挑毛病。」</li>
+   </ol>
+   <p class="zh">剪下来放在手机旁边，忘了就照着念。</p>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 7 YouTube -->
+<section class="chap" id="youtube" style="--c:#d81f1f">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">7</div><div><h2>YouTube</h2><p>看戏曲、养生、新闻视频</p></div></header>
+
+ <article class="task">
+  <h3><small>7.1</small>找视频</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/yt_home.png" alt="YouTube 首页" loading="lazy"><img class="shot" src="img/yt_search.png" alt="YouTube 搜索页" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>在主屏幕点 <b class="ui">YouTube</b>。</li>
+     <li>点右上角的<b>放大镜</b>。</li>
+     <li>点右边的<b>麦克风</b>，说想看的，比如「太极拳教学」。也可以用手写板写。</li>
+     <li>点一个视频，就开始播放。</li>
+    </ol>
+    <p class="tip"><b>看到让您很生气、很害怕的视频：</b>先别转发，翻到第 6.5 页，问问 ChatGPT 是真是假。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.2</small>暂停、继续、快进</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/yt_pause.png" alt="点一下视频画面后的按钮" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点一下视频画面，会出现按钮。</li>
+     <li>点中间的 <b>⏸</b> 暂停，再点 <b>▶</b> 继续。</li>
+    </ol>
+    <p class="tip"><b>快进：</b>在画面右边连点两下，往后跳 10 秒；左边连点两下，往回跳 10 秒。声音大小用手机右边的音量键。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.3</small>全屏看</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/yt_full.png" alt="全屏时的按钮" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点一下视频画面。</li>
+     <li>点右下角的<b>全屏</b>按钮（几个箭头的图案）。也可以把手机横过来。</li>
+     <li>不想全屏了，再点一下右下角那个按钮（全屏时箭头朝里，像图里这样），或者按最下面的 <b>◀ 返回</b>。</li>
+    </ol>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.4</small>打开中文字幕</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/yt_gear.png" alt="视频右上角的齿轮" loading="lazy"><img class="shot" src="img/yt_cc.png" alt="齿轮菜单里的字幕" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点一下视频画面。</li>
+     <li>点右上角的<b>齿轮</b>。</li>
+     <li>点 <b class="ui">字幕</b>。</li>
+     <li>选中文。没有中文，就点 <b class="ui">自动翻译</b>，再选中文。</li>
+    </ol>
+    <p class="tip">「字幕」那一行是灰的、写着「无」：这个视频本身没有字幕，不是您弄错了。说中文的视频一般用不着字幕。自动翻译的字幕不一定准，大概意思能看懂。</p>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.5</small>广告怎么办</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/yt_ad.png" alt="广告和跳过按钮" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>视频前面或中间会插广告，画面左下角写着「赞助商广告」。右边出现 <b class="ui">跳过</b> 就点它。</li>
+     <li>没有「跳过」就等几秒，广告放完会自己回到视频。</li>
+    </ol>
+    <p class="warn">广告里的「访问广告主网站」「了解详情」「获取报价」「立即安装」都不要点。</p>
+    <p class="tip">「跳过」有时写成「下一个」。首页里也夹着广告，看起来像视频，下面写着「赞助商广告」。</p>
+    <p><b>这些广告多半是骗人的。东西不买、电话不打、App 不装，真想买先问家人：</b></p>
+    <ul class="plain">
+     <li>名医、明星、名人推荐保健品、神药、投资理财：很多是 AI 假冒的脸和声音。</li>
+     <li>「医保福利」「社安金增加」「政府补贴」「免费领」「中奖了」，让您打电话、填资料。</li>
+     <li>「最后几个名额」「今天特价」「马上就涨」，催您赶紧下单。</li>
+     <li>「您的手机中毒了」「手机太慢，快清理」，让您下载 App。</li>
+    </ul>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.6</small>「订阅」免费，「加入」要钱</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/yt_sub.png" alt="视频下面的订阅按钮" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>喜欢这个频道，点视频下面黑色的 <b class="ui">订阅</b>。<b>免费的</b>，以后容易找到它的新视频。</li>
+    </ol>
+    <ul class="plain">
+     <li><b class="ui">加入</b> 是付费会员，<b>要钱，别点</b>。</li>
+     <li>看到「YouTube Premium」「订阅 Premium」「US$0 试用」「免费试用」「外出模式 Premium」「购买」「租借」「超级感谢」，也都是要钱的（免费试用到期会自动扣钱），点 ✕ 或「不用了」关掉。</li>
+     <li>家人已经设好了，付钱前一定要输密码。不小心点开了付款画面，按 <b>◀ 返回</b> 就行。</li>
+    </ul>
+   </div>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>7.7</small>找回订阅的频道和看过的视频</h3>
+  <div class="tk two">
+   <figure class="figs"><img class="shot" src="img/yt_subs_tab.png" alt="首页最上面的订阅" loading="lazy"><img class="shot" src="img/yt_me.png" alt="头像页里的历史记录" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>点最上面那一排的 <b class="ui">订阅</b>，看订阅过的频道的新视频。</li>
+     <li>点右下角的<b>圆形头像</b>（里面是一个字母）。</li>
+     <li>点 <b class="ui">历史记录</b>，就能找到刚才看过的视频。</li>
+    </ol>
+    <p class="tip"><b>不想再看到这个频道：</b>点视频标题右边的 <b>⋯</b>，选 <b class="ui">不要推荐此频道</b>。只是不想看这一个视频，就选 <b class="ui">不感兴趣</b>。</p>
+   </div>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 8 防诈骗 -->
+<section class="chap" id="scams" style="--c:#b3261e">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">8</div><div><h2>防诈骗</h2><p>骗子专找老人，记住这四句</p></div></header>
+
+ <article class="task">
+  <h3>四句口诀</h3>
+  <div class="koujue">
+   <div><b>一不接</b><span>不认识的电话不接。接了是录音、自称官方的，马上挂。</span></div>
+   <div><b>二不点</b><span>短信、微信里的链接不点。</span></div>
+   <div><b>三不给</b><span>验证码、密码、银行卡号、社安号，谁要都不给。</span></div>
+   <div><b>四先问</b><span>要钱、要转账、要买礼品卡、让您「保密别告诉家人」的，先挂断，问家人。</span></div>
+  </div>
+  <p class="tip"><b>和家人约一个暗号</b>，比如一个只有你们知道的词。有人打电话说是家里人出事要钱，问他暗号，答不上来就是骗子。骗子现在能模仿家人的声音。</p>
+  <p class="tip">家里的暗号：＿＿＿＿＿＿＿＿（只记在心里也行）</p>
+ </article>
+
+ <article class="task">
+  <h3>常见骗局</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>骗子怎么说</th><th>真相</th><th>您怎么做</th></tr></thead>
+   <tbody>
+    <tr><td data-l="骗子怎么说">「我是中国驻美大使馆、领事馆。你护照有问题，有包裹被扣了。」然后转给「国内公安」，说你涉嫌犯罪，要交保证金，还不能告诉别人。</td><td data-l="真相">使领馆不会打电话办案，也不会把电话转给公安。公安不会让你转钱。来电号码可以作假，看起来像使馆的号码。</td><td data-l="您怎么做">马上挂断，告诉家人。</td></tr>
+    <tr><td data-l="骗子怎么说">「我是社安局、国税局、移民局、联邦医保。你的社安号被冒用了，你欠税了，你身份有问题。」</td><td data-l="真相">美国政府有事先寄信，不会打电话让你马上付钱、买礼品卡、买比特币、去取现金。</td><td data-l="您怎么做">挂断。要核实社安局的事，让家人打 1-800-772-1213。</td></tr>
+    <tr><td data-l="骗子怎么说">「奶奶，是我，我出车祸了、被抓了，快给我钱，别告诉我爸妈。」或者自称律师、警察，还说会派人上门取钱。</td><td data-l="真相">骗子会模仿孙子孙女的声音，会派快递员上门拿现金、金条。</td><td data-l="您怎么做">挂断，直接打家人自己的号码问清楚。问暗号。不给上门的人任何钱。</td></tr>
+    <tr><td data-l="骗子怎么说">短信说快递送不了、过路费没交、银行账户被锁，让你点链接付钱。</td><td data-l="真相">这类短信几乎都是骗局，第 5 章有样子。</td><td data-l="您怎么做">不点，删掉。</td></tr>
+    <tr><td data-l="骗子怎么说">微信上熟人头像说「急用钱，先借我一点」，或者发一个链接。</td><td data-l="真相">熟人的账号可能被盗了。</td><td data-l="您怎么做">打视频看到本人再说。没看到本人，不给钱。</td></tr>
+    <tr><td data-l="骗子怎么说">微信群里的「老师」带你投资、炒股、买比特币，保证赚钱。免费领鸡蛋、听保健讲座。</td><td data-l="真相">保证赚钱的都是骗局，免费的东西后面是卖高价货。</td><td data-l="您怎么做">退群，不去，不买。</td></tr>
+    <tr><td data-l="骗子怎么说">手机上跳出「你的手机中毒了，打这个电话」，或者「客服」要远程控制你的手机。</td><td data-l="真相">正规公司不会这样。</td><td data-l="您怎么做">按 ● 回主屏幕，不打电话，告诉家人。</td></tr>
+    <tr><td data-l="骗子怎么说">「恭喜你中奖了，先交一点税或手续费就能领。」</td><td data-l="真相">真中奖不用先交钱。</td><td data-l="您怎么做">不理。</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3>看手机教学视频要注意</h3>
+  <p>微信视频号、抖音上有很多教老人用手机的老师。看看可以，但要知道下面几点：</p>
+  <ul class="plain">
+   <li><b>他们用的大多是华为、小米这些国内手机</b>，跟您这部谷歌手机不一样，照着点常常找不到按钮。您这部手机怎么用，看这本手册。</li>
+   <li><b>别照着视频改手机设置。</b>「清理内存」「关后台」「禁止自启动」「关通知」这些，您的手机都不用做。改了以后，家人打微信视频可能就不响了。</li>
+   <li><b>别下载视频里推荐的 App</b>，比如「清理加速」「手机管家」「防骚扰」「省电大师」。您的手机自己会管好。</li>
+   <li><b>直播间里不买东西。</b>「只剩最后几单」「今天特价」「进粉丝群领福利」，都是为了让您赶紧掏钱。</li>
+   <li><b>不花钱买课，不进收费的群。</b>想学什么，先问家人。</li>
+  </ul>
+  <p class="tip">看微信小技巧的视频没关系，微信在各种手机上都差不多。看到想学的，先截图给家人看，问问您的手机能不能这样做。</p>
+ </article>
+
+ <article class="task">
+  <h3>被骗了，或者拿不准</h3>
+  <ol class="steps">
+   <li>马上停：不再转钱，不再跟对方说话。</li>
+   <li>打电话告诉家人。被骗不丢人，越早说越可能把钱追回来。</li>
+   <li>给过银行卡信息或者转了钱：让家人马上打银行卡背面的电话。</li>
+   <li>报案：美国司法部的老人诈骗热线 <b>1-833-372-8311</b>，60 岁以上免费，周一到周五美东时间上午 10 点到下午 6 点。最好让家人陪着打。</li>
+  </ol>
+  <p class="warn">有人<b>打给您</b>说自己是「老人诈骗热线」或者「帮您追回被骗的钱」，也是骗子。只能是您自己打过去。</p>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 9 紧急求助 -->
+<section class="chap" id="sos" style="--c:#b3261e">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">9</div><div><h2>紧急求助</h2><p>急病、受伤、着火、有人闯进家</p></div></header>
+
+ <article class="task">
+  <h3><small>9.1</small>打 911</h3>
+  <div class="tk">
+   <figure class="figs"><div class="ph" data-m="keypad" data-hl="911"></div></figure>
+   <div>
+    <ol class="steps">
+     <li>打开电话，点 <b class="ui">拨号键盘</b>。手机锁着也行：在锁屏上往上滑，点 <b class="ui">紧急呼叫</b>，不用密码。</li>
+     <li>按 <b>9 1 1</b>。</li>
+     <li>点绿色的电话按钮。</li>
+     <li>接通后先说 <b>“Mandarin”</b>（读：曼达林），对方会接中文翻译。中间可能没声音、有咔嗒声，<b>不要挂</b>。</li>
+     <li>告诉翻译：在哪里、出了什么事、几个人。不挂电话，听他说怎么做。</li>
+    </ol>
+    <p class="tip"><b>什么时候打：</b>胸口痛、喘不上气、突然说话不清楚或者半边身子没力气、摔倒起不来、流很多血、着火、有人闯进家。</p>
+    <p class="tip"><b>不小心打了 911：</b>不要挂，说「Sorry, mistake」（对不起，打错了）。</p>
+   </div>
+  </div>
+  <div class="cut">
+   <p class="en">I need help. I speak Mandarin.<br>My address is: <span class="blank"></span></p>
+   <p class="zh">意思：我需要帮助，我说普通话，我的地址是……　请家人用英文把家里地址写在横线上。打 911 时可以照着念，也可以给来帮忙的人看。</p>
+  </div>
+ </article>
+
+ <article class="task">
+  <h3><small>9.2</small>紧急求救：连按电源键 5 次</h3>
+  <div class="tk">
+   <figure class="figs"><img class="shot" src="img/sos.png" alt="紧急求救的设置说明" loading="lazy"></figure>
+   <div>
+    <ol class="steps">
+     <li>快速连按右边的<b>电源键</b> 5 次或更多次。</li>
+     <li>屏幕上会出现一个圆圈。<b>按住这个圆圈不松手</b>，手机才会打 911，并把您在哪里发给家人。</li>
+     <li>按错了，别碰那个圆圈，它就不会打出去。</li>
+    </ol>
+    <p class="tip">说不出话、腾不出手打电话的时候用它。家人已经帮您设好了。</p>
+   </div>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 10 出问题 -->
+<section class="chap" id="help" style="--c:#3b4453">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">10</div><div><h2>手机出问题怎么办</h2><p>先照着试，不行再问家人</p></div></header>
+ <article class="task">
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>出了什么问题</th><th>这样做</th></tr></thead>
+   <tbody>
+    <tr><td data-l="问题">不知道在哪个画面了</td><td data-l="这样做">按屏幕最下面中间的圆点 ●，回主屏幕。</td></tr>
+    <tr><td data-l="问题">听不见声音</td><td data-l="这样做">按右边音量键上半边调大。打电话时点「扬声器」。</td></tr>
+    <tr><td data-l="问题">字太小，看不清</td><td data-l="这样做">看第 1.8 页把字放大。看照片用两根手指分开放大。</td></tr>
+    <tr><td data-l="问题">屏幕黑了</td><td data-l="这样做">按一下电源键。没反应就充电 15 分钟，再按。</td></tr>
+    <tr><td data-l="问题">手机卡住，怎么点都不动</td><td data-l="这样做">按住电源键不放，大约 30 秒，等手机自己重新启动。</td></tr>
+    <tr><td data-l="问题">屏幕跟着手机转来转去</td><td data-l="这样做">从屏幕最上边往下滑两次，点「自动旋转」把它关掉。</td></tr>
+    <tr><td data-l="问题">微信、视频打不开，一直转圈</td><td data-l="这样做">看看连没连上 Wi-Fi（第 1.7 页）。在外面就用手机流量，等一会儿再试。</td></tr>
+    <tr><td data-l="问题">跳出窗口说「中毒了」「中奖了」「要更新付款」</td><td data-l="这样做">里面什么都不点，按圆点 ● 回主屏幕，告诉家人。</td></tr>
+    <tr><td data-l="问题">不小心点到要付钱、要输密码的地方</td><td data-l="这样做">不输密码，按 ◀ 返回，告诉家人。</td></tr>
+    <tr><td data-l="问题">App 的图标不见了</td><td data-l="这样做">在主屏幕从下往上滑，打开全部 App 找一找。找不到问家人。</td></tr>
+    <tr><td data-l="问题">手机变慢了，视频里说要清理内存</td><td data-l="这样做">不用装清理软件，也不用改设置。重启一次手机就好（第 1.5 页）。</td></tr>
+    <tr><td data-l="问题">手机发烫</td><td data-l="这样做">先别用，放在凉快的地方。别边充电边看很久视频。</td></tr>
+    <tr><td data-l="问题">电很快没了</td><td data-l="这样做">每天晚上充满。电不多时少看视频。</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 11 家人 -->
+<section class="chap" id="family" style="--c:#3b4453">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">11</div><div><h2>家人和重要电话</h2><p>请家人帮忙填写</p></div></header>
+ <article class="task">
+  <div class="scroll">
+  <table class="blankt">
+   <thead><tr><th style="width:24%">称呼</th><th style="width:38%">电话</th><th>微信名字</th></tr></thead>
+   <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+  </table>
+  </div>
+  <div class="addr">
+   <div>家里地址（英文）：<span></span></div>
+   <div>家庭医生和电话：<span></span></div>
+   <div>常去的药房：<span></span></div>
+   <div>对什么药过敏：<span></span></div>
+  </div>
+  <div class="scroll" style="margin-top:22px">
+  <table>
+   <tbody>
+    <tr><td>急救、报警、火警</td><td><b>911</b>（接通说 “Mandarin”）</td></tr>
+    <tr><td>老人诈骗热线（美国司法部）</td><td>1-833-372-8311</td></tr>
+    <tr><td>社安局（核实来电真假）</td><td>1-800-772-1213</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<!-- 附录 -->
+<section class="chap" id="setup" style="--c:#7a7a7a">
+ <div class="wrap">
+ <header class="chap-h"><div class="num">附</div><div><h2>给家人的设置清单</h2><p>把手机交给老人之前，照着设一遍。网页上勾选会记在这台设备的浏览器里。</p></div></header>
+ <article class="task">
+  <p class="warn"><b>第一件事：确认系统是最新的。</b>连上 Wi-Fi、插着充电器，到 设置 → 系统 → 软件更新，「系统更新」和「Google Play 系统更新」都装完、重启；再到 Play 商店 → 右上角头像 → 管理应用和设备，把 App 全部更新。这本手册的截图是 2026 年 12 月在这部 Pixel 8a 上拍的。Pixel 8a 会一直收到安全更新到 2031 年。</p>
+  <ul class="check">
+   <li><h4>手机基础</h4></li>
+   <li><label><input type="checkbox" id="c1">系统语言改成简体中文：设置 → 系统 → 语言。</label></li>
+   <li><label><input type="checkbox" id="c2">改成三按钮导航：设置 → <b>显示和触控</b> → 导航模式 → 「三按钮」导航。手册第 1.3 页按这个写。</label></li>
+   <li><label><input type="checkbox" id="c3">字放大：设置 → 显示和触控 → 显示大小和文字，点「字体大小」「显示大小」右边的 ＋；同一页可以开「粗体文字」。</label></li>
+   <li><label><input type="checkbox" id="c4">熄屏时间调长：设置 → 显示和触控，最上面写着「闲置 … 分钟后」的那一项，改成 10 分钟或更长，免得看着看着就黑了。</label></li>
+   <li><label><input type="checkbox" id="c5">主屏幕第一页放好：电话、信息、微信、ChatGPT、YouTube、相机、相册、设置。其他图标按老人的习惯，用不上的移到第二页。</label></li>
+   <li><label><input type="checkbox" id="c6">设好指纹和一个老人记得住的密码，家人也记下来。</label></li>
+   <li><label><input type="checkbox" id="c7">键盘（Gboard）：老人习惯手写，就只留「简体中文 手写」一种，拼音、英文、9 键都删掉（键盘上的 ⚙ → 语言）。这样不会一点地球图标就变成别的键盘。家人用这部手机要打拼音，再临时加回来。</label></li>
+   <li><h4>电话</h4></li>
+   <li><label><input type="checkbox" id="c8">在「通讯录」里存好家人：名字用称呼（女儿、儿子），加照片，点星标收藏，这样会出现在电话首页最上面。</label></li>
+   <li><label><input type="checkbox" id="c9">电话 → 右上角 ⋮ → 设置 → 「通话助理」：「来电显示和骚扰电话」打开；「诈骗检测」打开；「来电过滤」打开自动过滤，但只拦已知的骚扰电话。别让它过滤所有陌生号码，不然医生、药房的电话也会被机器用英文接走。</label></li>
+   <li><label><input type="checkbox" id="c10">接电话改成点按：电话 → ⋮ → 设置 → 来电手势 → 「点按一次」。这样第 2.1 页的两个按钮才对得上。</label></li>
+   <li><label><input type="checkbox" id="c11">紧急求救：设置 → 安全和紧急情况 → 紧急求救，打开；保持「按住圆圈才开始」（第 9.2 页按这个写），打开「拨打应急服务电话 911」和「与紧急联系人分享信息」。上一页的「紧急联系人」加上家人，「医疗信息」填好。</label></li>
+   <li><h4>微信</h4></li>
+   <li><label><input type="checkbox" id="c12">打开关怀模式：我 → 设置 → 更多 → 关怀模式，「大字体」和「听文字消息」都打开。手册第 4 章的截图都是关怀模式下的样子。</label></li>
+   <li><label><input type="checkbox" id="c13">减少陌生人加好友：我 → 设置 → 朋友权限 → 添加我的方式，关掉「ID」「手机号」「群聊」，留着「二维码」「名片」方便家人加。</label></li>
+   <li><label><input type="checkbox" id="c14">不绑定银行卡；把家人的聊天置顶（聊天右上角 ··· → 置顶聊天）。</label></li>
+   <li><label><input type="checkbox" id="c25">微信首页最上面写着「已登录平板」「已登录电脑」的话，问清楚是不是老人自己的设备；不是，就点进去退出登录。</label></li>
+   <li><h4>短信</h4></li>
+   <li><label><input type="checkbox" id="c15">信息 → 右上角头像 → 信息设置 → 保护与安全 → 垃圾信息和诈骗信息防范，选「增强型保护」（至少「标准保护」）。</label></li>
+   <li><label><input type="checkbox" id="c26">默认短信 App 用 Google 的「信息」（蓝色气泡）：设置 → 应用 → 默认应用 → 短信应用。别装别的短信 App，广告多，还能看到所有验证码。</label></li>
+   <li><h4>ChatGPT</h4></li>
+   <li><label><input type="checkbox" id="c16">登录家人管理的账号，开两步验证。</label></li>
+   <li><label><input type="checkbox" id="c17">设置 → 自定义 ChatGPT → 个性：把下面这段整段贴进「自定义指令」框，点右上角 ✓ 保存。同一页把「标题和列表」「表情符号」两个滑块拉到最左边，回答会更短、更好读。第 6.5 页靠这段指令：让 ChatGPT 分清事实和说法、说出不同立场、承认自己可能错。</label>
+    <div class="prompt">【关于我】
+我是住在美国的中国老人，只会普通话，不懂英文，刚开始学用手机。我常在 YouTube 和微信上看新闻、养生和政治视频。
+
+【希望你怎么回答】
+1. 一直用简体中文，句子短，口语化。先用一两句话说结论和你有几分把握；我说"详细说说"，再按下面的顺序展开。
+2. 我问一个视频、文章、广告或传言是不是真的，详细说的时候请按这个顺序：
+① 哪些是已经证实的事实，哪些只是说法或观点，哪些现在还不知道；
+② 你的依据是什么，哪些来源比较可信；需要的话上网查一下；
+③ 这个内容有没有故意让人生气、害怕、着急的地方（夸张标题、只说一面、吓唬人、催人转发或买东西），指出来；
+④ 不同立场的人会怎么看，各自的理由；
+⑤ 你有几分把握，你可能错在哪里。
+3. 政治话题，特别是国内政治：不替我站队，把各方说法和证据摆出来，让我自己判断。我听到跟我想法相反的说法（不管是哪一边的）很生气时，帮我平静下来，讲讲对方为什么这么想、哪些有道理、哪些站不住。
+4. 我对国际局势有强烈的盼望或担心时，别跟着我一起激动，也别跟我争，讲讲接下来有几种可能、各有多大可能，提醒我照顾身体。
+5. 如果我很激动、很肯定，或者想法有明显漏洞，温和地反问我一两句，比如"这个消息是谁说的？有没有别的可能？"，不要说教。
+6. 看病吃药、钱、法律、让我转账或买东西的事，提醒我先问医生或家人。
+7. 你也会出错。不确定就直说"我不确定"，不要编。</div></li>
+   <li><label><input type="checkbox" id="c18">设置 → 语音，选一个说话清楚、不太快的声音；试一下普通话对话是否顺畅。</label></li>
+   <li><label><input type="checkbox" id="c28">「自定义 ChatGPT」页下面的「连接」（电子邮箱、日历、健康、财务……）都不用点，尤其别连银行账户。</label></li>
+   <li><h4>YouTube 和付款</h4></li>
+   <li><label><input type="checkbox" id="c20">Play 商店 → 右上角头像 → 付款和订阅 → 支付方式：最好什么都不绑，显示「您未设置任何支付方式」就对了。也别开话费代付。</label></li>
+   <li><label><input type="checkbox" id="c19">同一页的「购物验证」：「验证频率」选所有购买都要验证；建议关掉「生物识别验证」，改成输密码，免得老人顺手按指纹就买了。</label></li>
+   <li><label><input type="checkbox" id="c27">YouTube：右下角头像 → 右上角齿轮 → 时间管理，有休息提醒、就寝时间提醒的话可以打开。总让老人上火的频道，跟老人商量好，点视频旁边的 ⋯ →「不要推荐此频道」。</label></li>
+   <li><h4>安全</h4></li>
+   <li><label><input type="checkbox" id="c21">Google 账号开两步验证，恢复电话和邮箱用家人的。</label></li>
+   <li><label><input type="checkbox" id="c22">打开「查找我的设备」。和老人商量好，再在 Google 地图里开位置共享。</label></li>
+   <li><label><input type="checkbox" id="c23">和老人约好家庭暗号（第 8 章），填好第 11 章和第 9 章卡片上的英文地址。</label></li>
+   <li><label><input type="checkbox" id="c24">App 以后会自动更新，按钮的样子和名字可能会变。对不上的地方，让老人截图发给家人，下次一起改手册。</label></li>
+  </ul>
+ </article>
+ <a class="top noprint" href="#top">↑ 回到目录</a>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p>本手册的截图来自 2026 年 12 月这部 Pixel 8a 和各 App 的简体中文界面（微信是关怀模式）。App 更新后，按钮的样子和名字可能会变，以手机上实际显示的为准。截图里的名字、电话号码、聊天内容都打了码；画了示意图的几页，里面的号码是举例。</p>
+ </div>
+</footer>
+
+<script>
+{
+const RED='#e0221b';
+const IC={
+phone:'<path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>',
+video:'<path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>',
+mic:'<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>',
+cam:'<path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><circle cx="12" cy="12" r="3.2"/>',
+send:'<path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/>',
+up:'<path d="M12 4l-7 7h4.5v9h5v-9H19z"/>',
+play:'<path d="M8 5v14l11-7z"/>',
+pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+search:'<circle cx="10" cy="10" r="6.5" fill="none" stroke-width="2.6"/><path d="M15 15l5.5 5.5" fill="none" stroke-width="2.8" stroke-linecap="round"/>',
+plus:'<circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.8"/><path d="M12 7v10M7 12h10" fill="none" stroke-width="1.8"/>',
+add:'<path d="M12 5v14M5 12h14" fill="none" stroke-width="2.4" stroke-linecap="round"/>',
+x:'<path d="M6 6l12 12M18 6 6 18" fill="none" stroke-width="2.6" stroke-linecap="round"/>',
+back:'<path d="M16 4.5 6.5 12l9.5 7.5z"/>',
+home:'<circle cx="12" cy="12" r="7.5"/>',
+recent:'<rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke-width="2.4"/>',
+gear:'<circle cx="12" cy="12" r="7.2" fill="none" stroke-width="4" stroke-dasharray="2.8 2.85"/><circle cx="12" cy="12" r="5.2" fill="none" stroke-width="2.4"/>',
+full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke-width="2.4"/>',
+cc:'<rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke-width="2"/><text x="12" y="15.6" font-size="8" text-anchor="middle" font-weight="700" stroke-width="0" font-family="Arial">CC</text>',
+wave:'<rect x="4" y="9" width="2.6" height="6" rx="1.3"/><rect x="8.5" y="5" width="2.6" height="14" rx="1.3"/><rect x="13" y="7.5" width="2.6" height="9" rx="1.3"/><rect x="17.5" y="10" width="2.6" height="4" rx="1.3"/>',
+img:'<rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M5 18l5-6 3.5 4 2.5-3 3.5 5z"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.6 3.6-7.5 8-7.5s8 2.9 8 7.5z"/>',
+voice:'<circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.8"/><path d="M9.5 9.2a4 4 0 0 1 0 5.6M12.5 7a7.2 7.2 0 0 1 0 10" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+kbd:'<circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.8"/><path d="M7.5 10h1M11.5 10h1M15.5 10h1M8.5 14h7" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+smile:'<circle cx="12" cy="12" r="9.5" fill="none" stroke-width="1.8"/><path d="M8 14a4.5 4.5 0 0 0 8 0" fill="none" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2"/><circle cx="15" cy="10" r="1.2"/>',
+spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/>',
+muteic:'<path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M4 4l16 16" fill="none" stroke-width="2.2" stroke-linecap="round"/>',
+dots:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
+vdots:'<circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>',
+pad:'<circle cx="6" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="22" r="2"/>',
+vm:'<circle cx="6.5" cy="12" r="4" fill="none" stroke-width="2"/><circle cx="17.5" cy="12" r="4" fill="none" stroke-width="2"/><path d="M6.5 16h11" fill="none" stroke-width="2"/>',
+house:'<path d="M3.5 11 12 3.5l8.5 7.5V20.5h-6v-6h-5v6h-6z" fill="none" stroke-width="1.9" stroke-linejoin="round"/>',
+pin:'<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+fp:'<path d="M5 11a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0c0 3-.6 5.6-1.8 8M12 12c0 3.2-.5 5.8-1.8 8.5M7.6 19c.6-1.8.8-3.6.8-6" fill="none" stroke-width="1.8" stroke-linecap="round"/>',
+compass:'<circle cx="12" cy="12" r="9" fill="none" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+chat:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke-width="1.9"/>',
+people:'<circle cx="9" cy="8" r="3.5" fill="none" stroke-width="1.8"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6" fill="none" stroke-width="1.8"/><path d="M16 5a3.2 3.2 0 0 1 0 6.3M18 14c2 .7 3.5 2.6 3.5 5.5" fill="none" stroke-width="1.8"/>',
+me:'<circle cx="12" cy="8" r="4" fill="none" stroke-width="1.8"/><path d="M4 21c0-4.6 3.6-7.5 8-7.5s8 2.9 8 7.5" fill="none" stroke-width="1.8"/>',
+sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" fill="none" stroke-width="2" stroke-linecap="round"/>',
+wifi:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.8"/>',
+bt:'<path d="M7 7l10 10-5 4V3l5 4L7 17" fill="none" stroke-width="2" stroke-linejoin="round"/>',
+torch:'<path d="M8 2h8v4l-2 4v12h-4V10L8 6z"/>',
+rotate:'<path d="M5 12a7 7 0 0 1 12-5M19 12a7 7 0 0 1-12 5" fill="none" stroke-width="2.2" stroke-linecap="round"/><path d="M17 3v4h-4M7 21v-4h4" fill="none" stroke-width="2.2"/>',
+del:'<path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z" fill="none" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9l5 6M17 9l-5 6" fill="none" stroke-width="1.9" stroke-linecap="round"/>',
+menu:'<path d="M4 8h16M4 15h10" fill="none" stroke-width="2.2" stroke-linecap="round"/>',
+menu3:'<path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke-width="2.2" stroke-linecap="round"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke-width="1.9" stroke-linejoin="round"/>',
+bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke-width="1.9"/>',
+shorts:'<rect x="6" y="3" width="12" height="18" rx="5" fill="none" stroke-width="1.9"/><path d="M10.5 9v6l4.5-3z"/>',
+subs:'<rect x="3" y="8" width="18" height="12" rx="2" fill="none" stroke-width="1.9"/><path d="M6 5h12" fill="none" stroke-width="1.9"/><path d="M10.5 11v6l4.5-3z"/>',
+spark:'<path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/>'
+};
+const R=(x,y,w,h,f,rx=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${o}/>`;
+const T=(x,y,s,z=11,f='#1d1d1f',w=400,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" font-weight="${w}" text-anchor="${a}">${s}</text>`;
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const I=(n,x,y,s=18,f='#1d1d1f',rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s/24}) translate(-12 -12)" fill="${f}" stroke="${f}" stroke-width="0">${IC[n]}</g>`;
+const badge=(x,y,n)=>n?`${C(x,y,9,RED,'stroke="#fff" stroke-width="1.6"')}${T(x,y+4,n,11.5,'#fff',700,'middle')}`:'';
+const bx=(x,r)=>x+r*.72>197?x-r*.72:x+r*.72;
+const tap=(x,y,n,r=16,hold)=>`<g class="ring">${hold?C(x,y,r+6,'none',`stroke="${RED}" stroke-width="2" stroke-dasharray="4 3"`):''}${C(x,y,r,'rgba(224,34,27,.15)',`stroke="${RED}" stroke-width="3.5"`)}</g>${badge(bx(x,r),Math.max(20,y-r*.72),n)}`;
+const box=(x,y,w,h,n)=>`<g class="ring">${R(x,y,w,h,'rgba(224,34,27,.12)',8,`stroke="${RED}" stroke-width="3.5"`)}</g>${badge(Math.min(x+w,198),Math.max(20,y),n)}`;
+const swipe=(x1,y1,x2,y2,n,bp='r')=>{const a=Math.atan2(y2-y1,x2-x1),h=11,p=d=>`${x2+h*Math.cos(a+d)},${y2+h*Math.sin(a+d)}`;return `<g class="ring"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${RED}" stroke-width="4.5" stroke-linecap="round"/><polygon points="${x2+5*Math.cos(a)},${y2+5*Math.sin(a)} ${p(Math.PI*.78)} ${p(-Math.PI*.78)}" fill="${RED}"/>${C(x1,y1,9,'rgba(224,34,27,.2)',`stroke="${RED}" stroke-width="3"`)}</g>${bp==='u'?badge(x1,y1-18,n):badge(x1+19,y1,n)}`};
+const no=(x,y,w,h)=>`<path d="M${x} ${y}L${x+w} ${y+h}M${x+w} ${y}L${x} ${y+h}" stroke="${RED}" stroke-width="3" stroke-linecap="round"/>`;
+let uid=0;
+const phone=(inner,o={})=>{const id='clip'+(++uid),fg=o.dark?'#fff':'#1d1d1f';return `<svg viewBox="0 0 220 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.al||'手机画面示意图'}"><defs><clipPath id="${id}"><rect x="10" y="10" width="200" height="420" rx="24"/></clipPath></defs>${R(1,1,218,438,'#2a2b2e',33)}${R(4,4,212,432,'#0c0c0e',30)}<g clip-path="url(#${id})">${R(10,10,200,420,o.bg||'#fff')}${inner}${T(28,28,'10:08',10,fg,600)}${C(110,22,4.5,'#000')}${R(178,20,17,8,'none',2,`stroke="${fg}" stroke-width="1.3"`)}${R(180,22,10,4,fg,1)}${o.nav===false?'':`${o.navbg?R(10,404,200,26,o.navbg):''}${I('back',62,417,13,fg)}${I('home',110,417,13,fg)}${I('recent',158,417,13,fg)}`}</g></svg>`};
+const app=(k,cx,cy,s=34)=>{const x=cx-s/2,y=cy-s/2,r=s*.3;switch(k){
+case'电话':return R(x,y,s,s,'#1a73e8',r)+I('phone',cx,cy,s*.55,'#fff');
+case'信息':return R(x,y,s,s,'#2b6be0',r)+I('chat',cx,cy+1,s*.6,'#fff');
+case'微信':return R(x,y,s,s,'#07c160',r)+`<ellipse cx="${cx-s*.08}" cy="${cy-s*.06}" rx="${s*.27}" ry="${s*.22}" fill="#fff"/><ellipse cx="${cx+s*.14}" cy="${cy+s*.11}" rx="${s*.22}" ry="${s*.18}" fill="#fff" stroke="#07c160" stroke-width="${s*.05}"/>`;
+case'ChatGPT':return R(x,y,s,s,'#000',r)+[0,60,120].map(a=>`<ellipse cx="${cx}" cy="${cy}" rx="${s*.3}" ry="${s*.12}" fill="none" stroke="#fff" stroke-width="${s*.06}" transform="rotate(${a} ${cx} ${cy})"/>`).join('');
+case'YouTube':return R(x,y,s,s,'#fff',r,'stroke="#d6d6d6"')+R(cx-s*.32,cy-s*.22,s*.64,s*.44,'#ff0000',s*.12)+`<path d="M${cx-s*.08} ${cy-s*.12}v${s*.24}l${s*.2}-${s*.12}z" fill="#fff"/>`;
+case'相机':return R(x,y,s,s,'#3c4043',r)+I('cam',cx,cy,s*.6,'#fff');
+case'相册':return R(x,y,s,s,'#fff',r,'stroke="#d6d6d6"')+['#ea4335','#fbbc04','#34a853','#4285f4'].map((c,i)=>`<path d="M${cx} ${cy}h${s*.26}a${s*.26} ${s*.26} 0 0 0-${s*.26}-${s*.26}z" fill="${c}" transform="rotate(${i*90} ${cx} ${cy})"/>`).join('');
+case'设置':return R(x,y,s,s,'#5f6368',r)+I('gear',cx,cy,s*.62,'#fff');
+}return ''};
+const scene=(y,h)=>R(10,y,200,h,'#9cc8ee')+C(160,y+h*.28,h*.12,'#ffe28a')+`<path d="M10 ${y+h*.72} Q70 ${y+h*.45} 125 ${y+h*.66} T210 ${y+h*.6} V${y+h} H10z" fill="#6fae6a"/><path d="M10 ${y+h*.88} Q90 ${y+h*.72} 210 ${y+h*.86} V${y+h} H10z" fill="#4f8f4f"/>`;
+const vid=()=>R(10,34,200,113,'#2b2620')+R(10,112,200,35,'#4b3b2b')+C(110,72,13,'#e9c9a6')+R(96,86,28,34,'#b03a2e',8)+R(60,60,10,52,'#6b5a45',3)+R(150,60,10,52,'#6b5a45',3);
+const wxTabs=a=>{let s=R(10,356,200,48,'#f7f7f7')+R(10,356,200,.8,'#e0e0e0');[['微信','chat'],['通讯录','people'],['发现','compass'],['我','me']].forEach(([t,ic],i)=>{const cx=35+i*50,on=t===a;s+=I(ic,cx,372,18,on?'#07c160':'#111')+T(cx,395,t,9.5,on?'#07c160':'#111',500,'middle')});return s};
+const chatBg=()=>R(10,10,200,420,'#ededed')+I('back',24,56,12,'#111')+T(110,60,'女儿',14,'#111',600,'middle')+I('dots',190,56,16,'#111')+R(10,76,200,.8,'#d6d6d6')+R(18,90,30,30,'#f4a7a0',5)+T(33,110,'女',13,'#fff',700,'middle')+R(54,92,104,28,'#fff',5)+T(62,110,'妈，吃饭了吗？',11,'#111')+R(172,134,30,30,'#e8c39e',5)+T(187,154,'我',13,'#fff',700,'middle')+R(84,136,82,28,'#95ec69',5)+T(92,154,'吃了，你呢？',11,'#111');
+const ytTabs=()=>{let s=R(10,352,200,52,'#fff')+R(10,352,200,.8,'#e5e5e5');[['首页','house'],['Shorts','shorts'],['',''],['订阅内容','subs'],['我','']].forEach(([t,ic],i)=>{const cx=30+i*40;if(i===2)s+=C(cx,372,13,'none','stroke="#0f0f0f" stroke-width="1.6"')+I('add',cx,372,14,'#0f0f0f');else if(i===4)s+=C(cx,368,9,'#9ec3f0')+T(cx,395,t,9,'#0f0f0f',500,'middle');else s+=I(ic,cx,368,17,'#0f0f0f')+T(cx,395,t,8.5,'#0f0f0f',500,'middle')});return s};
+const M={
+buttons:()=>`<svg viewBox="0 0 330 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手机按键位置示意图" style="color:var(--ink)"><rect x="60" y="10" width="180" height="420" rx="30" fill="#2a2b2e"/><rect x="66" y="16" width="168" height="408" rx="25" fill="#dce8f6"/><circle cx="150" cy="30" r="5" fill="#000"/><text x="150" y="104" font-size="40" text-anchor="middle" fill="#1d2b40" font-weight="300">10:08</text><text x="150" y="128" font-size="13" text-anchor="middle" fill="#33445c">12月5日 星期六</text><g transform="translate(132 336) scale(1.5)" fill="none" stroke="#1d2b40" stroke-width="1.8" stroke-linecap="round"><path d="M5 11a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0c0 3-.6 5.6-1.8 8M12 12c0 3.2-.5 5.8-1.8 8.5M7.6 19c.6-1.8.8-3.6.8-6"/></g><text x="150" y="396" font-size="13" text-anchor="middle" fill="#1d2b40" font-weight="700">指纹在这里</text><rect x="240" y="104" width="8" height="44" rx="3" fill="#8a8c90"/><rect x="240" y="168" width="8" height="80" rx="3" fill="#8a8c90"/><path d="M251 126h13M251 208h13" stroke="currentColor" stroke-width="2"/><text x="268" y="132" font-size="17" font-weight="700" fill="currentColor">电源键</text><text x="268" y="204" font-size="17" font-weight="700" fill="currentColor">音量键</text><text x="268" y="226" font-size="13" fill="currentColor">上：大声</text><text x="268" y="244" font-size="13" fill="currentColor">下：小声</text><rect x="134" y="428" width="32" height="6" rx="3" fill="#8a8c90"/><path d="M150 438v12" stroke="currentColor" stroke-width="2"/><text x="150" y="470" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">充电口（手机下边）</text></svg>`,
+home:h=>{let s=R(10,10,200,420,'#dce8f6')+`<ellipse cx="60" cy="440" rx="130" ry="96" fill="#c3d6ee"/><ellipse cx="190" cy="450" rx="120" ry="112" fill="#afc8e7"/>`+T(110,96,'10:08',44,'#1d2b40',300,'middle')+T(110,120,'12月5日 星期六',12,'#33445c',500,'middle');
+['电话','信息','微信','ChatGPT','YouTube','相机','相册','设置'].forEach((a,i)=>{const cx=35+(i%4)*50,cy=200+Math.floor(i/4)*72;s+=app(a,cx,cy,36)+T(cx,cy+33,a,a.length>3?8.5:10,'#1d2b40',600,'middle')});
+s+=R(20,342,180,38,'#fff',19)+T(36,366,'G',16,'#4285f4',700)+I('mic',180,361,18,'#1a73e8');
+if(h==='mic')s+=tap(180,361,1,16);
+return phone(s,{al:'主屏幕示意图'})},
+lock:()=>phone(R(10,10,200,420,'#22324c')+C(176,92,80,'#2a3d5c')+C(36,340,92,'#283a57')+T(110,112,'10:08',52,'#fff',300,'middle')+T(110,138,'12月5日 星期六',12,'#e3e9f3',500,'middle')+I('fp',110,330,30,'#fff')+tap(110,330,3,22)+swipe(176,398,176,288,2),{dark:true,nav:false,al:'锁屏示意图'}),
+quick:h=>{let s=R(10,10,200,420,'#1f2124')+T(24,62,'10:08',22,'#fff',400)+T(24,78,'12月5日 星期六',9.5,'#c4c7cc');
+s+=R(22,90,176,30,'#3a3d42',15)+R(22,90,118,30,'#c9dcff',15)+I('sun',38,105,15,'#1f2124');
+[['互联网','wifi',1],['蓝牙','bt',0],['手电筒','torch',0],['自动旋转','rotate',1]].forEach(([t,ic,on],i)=>{const x=22+(i%2)*90,y=130+Math.floor(i/2)*50;s+=R(x,y,86,42,on?'#c9dcff':'#3a3d42',21)+I(ic,x+19,y+21,15,on?'#1f2124':'#fff')+T(x+33,y+25,t,10.5,on?'#1f2124':'#fff',600)});
+s+=R(14,240,192,64,'#2c2f33',18)+T(28,264,'微信',10,'#9aa0a6',600)+T(28,286,'女儿：晚上视频吗？',11.5,'#fff');
+s+=swipe(126,22,126,64,1)+tap(134,105,2,15)+box(20,128,90,46,3);
+return phone(s,{dark:true,al:'下拉开关示意图'})},
+font:()=>{let s=I('back',26,54,14)+T(42,59,'显示大小和文字',14,'#1d1d1f',700);
+s+=R(22,76,176,72,'#eef3fb',14)+T(34,100,'预览',9.5,'#5f6368')+T(34,130,'今天天气很好',18,'#1d1d1f',700);
+s+=T(22,178,'字号',13,'#1d1d1f',700)+T(22,206,'A',10,'#444',700)+R(36,200,140,4,'#c8d3e6',2)+R(36,200,92,4,'#1a73e8',2)+C(128,202,8,'#1a73e8')+T(194,209,'A',17,'#444',700,'end');
+s+=T(22,246,'显示大小',13,'#1d1d1f',700)+T(22,274,'A',10,'#444',700)+R(36,268,140,4,'#c8d3e6',2)+R(36,268,62,4,'#1a73e8',2)+C(98,270,8,'#1a73e8')+T(194,277,'A',17,'#444',700,'end');
+s+=T(22,318,'粗体文字',12.5,'#1d1d1f',500)+R(166,306,32,18,'#1a73e8',9)+C(189,315,7,'#fff')+T(22,354,'高对比度文字',12.5,'#1d1d1f',500)+R(166,342,32,18,'#c8d3e6',9)+C(175,351,7,'#fff');
+s+=swipe(128,202,172,202,4,'u')+swipe(98,270,140,270,5,'u');
+return phone(s,{al:'显示大小和文字设置示意图'})},
+camera:()=>{let s=R(10,10,200,420,'#000')+scene(40,290)+T(90,352,'照片',11,'#fde293',700,'middle')+T(130,352,'视频',11,'#ccc',500,'middle');
+s+=C(110,382,22,'#fff')+C(110,382,17,'#fff','stroke="#000" stroke-width="2"')+C(46,382,15,'#6fae6a','stroke="#fff" stroke-width="2"')+C(174,382,15,'#333')+I('rotate',174,382,16,'#fff');
+s+=tap(110,382,2,27)+tap(46,382,3,19);
+return phone(s,{dark:true,al:'相机示意图'})},
+incoming:h=>{const sp=h==='spam';let s=R(10,10,200,420,sp?'#3a1714':'#1f2a37');
+s+=sp?R(36,72,148,26,'#d93025',13)+T(110,90,'疑似骚扰电话',12,'#fff',700,'middle')+C(110,150,32,'#5f2a25')+I('person',110,150,30,'#f6c7c2')+T(110,214,'+1 202-555-0147',15,'#fff',600,'middle')+T(110,234,'华盛顿特区',10,'#e8c6c2',400,'middle'):T(110,80,'来电',11,'#c4c7cc',500,'middle')+C(110,142,34,'#f2b8a0')+T(110,151,'女',24,'#7a3b25',700,'middle')+T(110,208,'女儿',24,'#fff',700,'middle')+T(110,228,'手机',10.5,'#c4c7cc',400,'middle');
+s+=C(56,346,26,'#d93025')+I('phone',56,346,24,'#fff',135)+T(56,390,'拒接',11.5,'#fff',600,'middle')+C(164,346,26,'#1e8e3e')+I('phone',164,346,24,'#fff')+T(164,390,'接听',11.5,'#fff',600,'middle');
+s+=sp?tap(56,346,1,31):tap(164,346,1,31)+tap(56,346,2,31);
+return phone(s,{dark:true,al:'来电画面示意图'})},
+phonehome:()=>{let s=I('menu3',26,52,16,'#1d1d1f')+R(42,38,156,28,'#eef1f6',14)+I('search',58,52,12,'#5f6368')+T(70,56,'搜索通讯录',10.5,'#5f6368');
+[['女儿','#f2b8a0','#7a3b25'],['儿子','#b7d3f5','#1f4f8a'],['老伴','#c7e3b8','#3a6b2a']].forEach(([n,c,t],i)=>{const cx=50+i*60;s+=C(cx,108,24,c)+T(cx,115,n[0],18,t,700,'middle')+T(cx,148,n,11,'#1d1d1f',600,'middle')});
+s+=R(18,166,184,.8,'#e3e3e3');
+[['女儿','昨天 下午 3:20','#f2b8a0'],['+1 202-555-0147','疑似骚扰电话','#eee'],['儿子','星期二','#b7d3f5'],['女儿','星期一','#f2b8a0']].forEach(([n,t,c],i)=>{const y=190+i*40;s+=C(32,y,13,c)+T(54,y-2,n,11.5,i===1?'#b3261e':'#1d1d1f',600)+T(54,y+13,t,9,'#5f6368')+I('phone',186,y,15,'#1a73e8')});
+s+=R(10,352,200,52,'#f3f6fb');[['首页','house',1],['拨号键盘','pad',0],['语音信箱','vm',0]].forEach(([t,ic,on],i)=>{const cx=45+i*65;s+=(on?R(cx-20,357,40,24,'#d3e3fd',12):'')+I(ic,cx,369,16,'#1d1d1f')+T(cx,396,t,9.5,'#1d1d1f',on?700:500,'middle')});
+s+=tap(50,108,2,28);
+return phone(s,{navbg:'#f3f6fb',al:'电话首页示意图'})},
+keypad:h=>{const num=h==='911'?'911':'617 555 0123';let s=T(110,82,num,h==='911'?32:22,'#1d1d1f',500,'middle')+I('del',186,76,18,'#5f6368');
+const k=['1','2','3','4','5','6','7','8','9','*','0','#'],sub=['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ','','+',''];
+k.forEach((d,i)=>{const cx=50+(i%3)*60,cy=120+Math.floor(i/3)*46;s+=C(cx,cy,20,'#eef1f6')+T(cx,cy+(sub[i]?2:6),d,17,'#1d1d1f',500,'middle')+(sub[i]?T(cx,cy+13,sub[i],6.5,'#5f6368',500,'middle'):'')});
+s+=C(110,310,22,'#1e8e3e')+I('phone',110,310,20,'#fff');
+s+=R(10,352,200,52,'#f3f6fb');[['首页','house',0],['拨号键盘','pad',1],['语音信箱','vm',0]].forEach(([t,ic,on],i)=>{const cx=45+i*65;s+=(on?R(cx-20,357,40,24,'#d3e3fd',12):'')+I(ic,cx,369,16,'#1d1d1f')+T(cx,396,t,9.5,'#1d1d1f',on?700:500,'middle')});
+s+=tap(110,369,1,17)+box(26,96,168,186,2)+tap(110,310,3,26);
+return phone(s,{navbg:'#f3f6fb',al:'拨号键盘示意图'})},
+incall:()=>{let s=R(10,10,200,420,'#20242b')+C(110,94,30,'#f2b8a0')+T(110,102,'女',22,'#7a3b25',700,'middle')+T(110,152,'女儿',22,'#fff',700,'middle')+T(110,172,'00:35',12,'#c4c7cc',400,'middle');
+[['静音','muteic'],['拨号键盘','pad'],['扬声器','spk'],['添加通话','add'],['视频通话','video'],['保持','pause']].forEach(([t,ic],i)=>{const cx=50+(i%3)*60,cy=220+Math.floor(i/3)*68;s+=C(cx,cy,22,'#3a3f47')+I(ic,cx,cy,18,'#fff')+T(cx,cy+36,t,10,'#e8eaed',500,'middle')});
+s+=C(110,360,26,'#d93025')+I('phone',110,360,24,'#fff',135)+tap(170,220,1,25)+tap(110,360,2,31);
+return phone(s,{dark:true,al:'通话中示意图'})},
+gem:()=>{let s=R(10,10,200,420,'#dce8f6')+T(110,96,'10:08',44,'#1d2b40',300,'middle')+R(10,10,200,420,'rgba(0,0,0,.35)')+R(14,268,192,128,'#fff',22);
+s+=I('spark',36,292,16,'#4c7cf0')+T(52,297,'Gemini',12,'#1d1d1f',700)+R(26,312,168,34,'#f1f4f9',17)+T(40,334,'问问 Gemini',11,'#5f6368')+I('mic',176,329,17,'#1d1d1f');
+['#4285f4','#ea4335','#fbbc04','#34a853'].forEach((c,i)=>{s+=R(70+i*22,i%2?355:359,14,i%2?22:14,c,7)});
+s+=tap(176,329,2,16);
+return phone(s,{al:'Gemini 示意图'})},
+wxhome:()=>{let s=T(110,60,'微信',14,'#111',700,'middle')+I('plus',188,56,20,'#111')+R(18,74,184,26,'#fff',6)+I('search',94,87,12,'#999')+T(104,91,'搜索',11,'#999')+R(10,106,200,216,'#fff');
+[['女儿','#f4a7a0','[视频通话] 12:04','15:20',2],['儿子','#9cc3ef','周末我们回来吃饭','12:05',0],['家庭群','#c9b6e8','女儿：[图片]','09:41',0],['文件传输助手','#5bb35f','[文件]','星期四',0]].forEach(([n,c,p,t,u],i)=>{const y=106+i*54;s+=R(20,y+8,38,38,c,6)+T(39,y+33,n[0],15,'#fff',700,'middle')+T(66,y+25,n,13,'#111',600)+T(66,y+43,p,10,'#999')+T(200,y+24,t,8.5,'#b2b2b2',400,'end')+(i<3?R(66,y+53,144,.8,'#ececec'):'')+(u?C(57,y+10,7.5,'#fa5151')+T(57,y+14,u,9.5,'#fff',700,'middle'):'')});
+s+=wxTabs('微信')+box(14,110,192,48,1);
+return phone(s,{bg:'#ededed',al:'微信首页示意图'})},
+wxin:()=>{let s=R(80,86,60,60,'#f4a7a0',8)+T(110,126,'女',28,'#fff',700,'middle')+T(110,178,'女儿',20,'#fff',700,'middle')+T(110,200,'邀请你视频通话…',11,'#c8c8c8',400,'middle')+T(110,292,'切到语音接听',10,'#c8c8c8',400,'middle');
+s+=C(56,342,26,'#fa5151')+I('phone',56,342,24,'#fff',135)+T(56,386,'挂断',11.5,'#fff',600,'middle')+C(164,342,26,'#07c160')+I('video',164,342,22,'#fff')+T(164,386,'接听',11.5,'#fff',600,'middle');
+s+=tap(164,342,2,31)+tap(56,342,3,31);
+return phone(s,{bg:'#2e2e2e',dark:true,al:'微信视频来电示意图'})},
+wxchat:h=>{const pan=h==='video'||h==='photo';let s=chatBg();
+if(h==='totext'){s+=R(18,184,30,30,'#f4a7a0',5)+T(33,204,'女',13,'#fff',700,'middle')+R(54,186,78,28,'#fff',5)+`<path d="M66 194a6 6 0 0 1 0 12M70 191a10 10 0 0 1 0 18" fill="none" stroke="#111" stroke-width="1.6"/>`+T(100,205,'7″',11,'#111')+R(54,222,140,30,'#fff',5)+T(62,241,'妈，周末我们去看你',11,'#111');
+s+=R(22,126,176,48,'#4c4c4c',8)+`<path d="M86 174l6 7 6-7z" fill="#4c4c4c"/>`;['听筒播放','收藏','转文字','删除'].forEach((t,i)=>{s+=T(44+i*44,155,t,9.5,'#fff',500,'middle')});s+=tap(86,200,1,17,1)+box(112,130,40,40,2)}
+const by=pan?236:362;
+s+=R(10,by,200,42,'#f7f7f7')+I(h==='voice'?'kbd':'voice',28,by+21,22,'#111')+R(44,by+8,112,26,'#fff',5)+(h==='voice'?T(100,by+25,'按住 说话',11.5,'#111',700,'middle'):'')+I('smile',168,by+21,22,'#111')+I('plus',192,by+21,22,'#111');
+if(pan){s+=R(10,278,200,126,'#f2f2f2');[['相册','img'],['拍摄','cam'],['视频通话','video'],['位置','pin'],['红包',''],['转账',''],['语音输入','mic'],['收藏','star']].forEach(([t,ic],i)=>{const cx=35+(i%4)*50,y=286+Math.floor(i/4)*54;s+=R(cx-19,y,38,38,'#fff',10)+(ic?I(ic,cx,y+19,18,'#222'):R(cx-8,y+9,16,20,t==='红包'?'#f25a3c':'#f0a43a',3))+T(cx,y+50,t,8.8,'#555',500,'middle')});
+s+=tap(192,by+21,1,15)+(h==='video'?box(113,282,44,58,2):box(13,282,44,58,2))}
+if(h==='voice')s+=tap(28,by+21,1,15)+box(44,by+5,112,32,2);
+return phone(s,{bg:'#ededed',al:'微信聊天示意图'})},
+wxsheet:()=>{let s=chatBg()+R(10,362,200,42,'#f7f7f7')+R(10,10,200,420,'rgba(0,0,0,.45)')+R(10,288,200,130,'#fff',14);
+s+=T(110,320,'视频通话',13,'#111',500,'middle')+R(10,334,200,.8,'#e5e5e5')+T(110,358,'语音通话',13,'#111',500,'middle')+R(10,372,200,7,'#f2f2f2')+T(110,398,'取消',13,'#111',500,'middle')+box(18,300,184,30,3);
+return phone(s,{bg:'#ededed',al:'选择视频或语音示意图'})},
+wxsave:()=>{let s=R(10,10,200,420,'#000')+scene(96,150)+R(10,10,200,420,'rgba(0,0,0,.35)')+R(10,262,200,142,'#fff',14);
+['发送给朋友','收藏','保存图片','编辑','定位到聊天位置'].forEach((t,i)=>{s+=T(110,286+i*26,t,12,'#111',500,'middle')});
+s+=tap(70,170,1,18,1)+box(30,321,160,25,2);
+return phone(s,{dark:true,al:'保存图片示意图'})},
+wxfind:()=>{let s=T(110,60,'发现',14,'#111',700,'middle'),y=80;
+[[['朋友圈','#f2a93b']],[['视频号','#f5b400'],['直播','#fa5151']],[['扫一扫','#3d8fe0']],[['搜一搜','#f05a4a']],[['小程序','#7d6ff0']]].forEach(g=>{g.forEach(([t,c])=>{s+=R(10,y,200,38,'#fff')+R(22,y+10,18,18,c,4)+T(50,y+24,t,12.5,'#111',500)+T(196,y+24,'›',14,'#bbb',400,'end');y+=38});y+=8});
+s+=wxTabs('发现')+tap(135,376,1,18)+box(14,82,188,34,2);
+return phone(s,{bg:'#ededed',al:'微信发现页示意图'})},
+sms:h=>{let s=I('back',24,54,12,'#1d1d1f')+C(48,54,11,'#f4a7a0')+T(48,58,'女',10,'#fff',700,'middle')+T(66,59,'女儿',13,'#1d1d1f',700)+I('phone',172,54,16,'#444')+I('vdots',194,54,15,'#444');
+s+=R(18,96,124,30,'#e9eef6',15)+T(30,115,'妈，到家了吗？',11,'#1d1d1f')+R(96,138,106,30,'#d3e3fd',15)+T(108,157,'到了，放心吧',11,'#0b2a5c')+T(110,190,'下午 4:12',9,'#888',400,'middle');
+s+=I('add',26,383,20,'#1d1d1f')+R(42,368,128,30,'#eef1f6',15)+T(56,387,'短信',11,'#666')+I('img',156,383,16,'#444')+C(188,383,15,'#d3e3fd')+I(h==='reply'?'send':'mic',188,383,15,'#0b57d0');
+if(h==='reply')s+=box(42,366,128,34,3)+tap(188,383,4,17);
+if(h==='photo')s+=tap(26,383,2,15);
+return phone(s,{al:'短信示意图'})},
+gpt:h=>{let s=I('menu',26,54,18,'#1d1d1f')+T(110,59,'ChatGPT',13,'#1d1d1f',700,'middle')+I('edit',192,54,16,'#1d1d1f')+T(110,200,'有什么可以帮忙的？',16,'#1d1d1f',700,'middle');
+s+=R(14,350,192,46,'#f4f4f4',23,'stroke="#e3e3e3"')+I('add',34,373,18,'#1d1d1f')+T(50,377,'询问任何问题',11,'#8e8e8e')+I('mic',150,373,17,'#1d1d1f')+C(184,373,16,'#000')+I('wave',184,373,16,'#fff');
+if(h==='voice')s+=tap(184,373,2,20);
+if(h==='plus'){s+=R(14,250,192,88,'#fff',18,'stroke="#e3e3e3"');[['相机','cam'],['照片','img'],['文件','add']].forEach(([t,ic],i)=>{const cx=48+i*62;s+=R(cx-26,262,52,40,'#f4f4f4',12)+I(ic,cx,282,18,'#1d1d1f')+T(cx,322,t,11,'#1d1d1f',600,'middle')});s+=tap(34,373,2,16)+box(20,258,56,72,3)}
+return phone(s,{al:'ChatGPT 示意图'})},
+gptvoice:()=>{let s=I('menu',26,54,18,'#1d1d1f')+T(110,59,'ChatGPT',13,'#1d1d1f',700,'middle')+R(70,90,132,30,'#f4f4f4',15)+T(84,109,'红烧肉怎么做？',11,'#1d1d1f');
+s+=T(18,146,'先把五花肉切成小块，',11,'#1d1d1f')+T(18,166,'冷水下锅焯一下……',11,'#1d1d1f');
+s+=C(110,262,40,'#74b5f7')+C(100,250,24,'#b8dcff')+C(122,276,18,'#4a97ee');
+s+=R(14,350,192,46,'#f4f4f4',23,'stroke="#e3e3e3"')+I('mic',40,373,17,'#1d1d1f')+R(140,358,58,30,'#000',15)+T(169,378,'结束',12,'#fff',700,'middle');
+s+=box(136,354,66,38,4);
+return phone(s,{al:'ChatGPT 语音对话示意图'})},
+yt:h=>{let s=R(18,46,24,17,'#ff0000',5)+`<path d="M27 50v9l7-4.5z" fill="#fff"/>`+T(46,59,'YouTube',13,'#0f0f0f',700)+I('bell',160,54,16,'#0f0f0f')+I('search',190,54,17,'#0f0f0f');
+['全部','音乐','戏曲','新闻'].forEach((t,i)=>{s+=R(18+i*46,74,40,22,i?'#f2f2f2':'#0f0f0f',6)+T(38+i*46,89,t,10,i?'#0f0f0f':'#fff',600,'middle')});
+s+=R(10,104,200,112,'#c4d3de')+C(110,150,22,'#e9c9a6')+R(92,170,36,46,'#7c9a6a',10)+T(18,234,'太极拳 24 式 完整教学',11.5,'#0f0f0f',700)+T(18,250,'太极老师 · 12万次观看',9,'#606060')+R(10,262,200,86,'#e2cfb5')+C(70,300,16,'#b03a2e');
+s+=ytTabs();
+if(h==='search')s+=tap(190,54,2,15);
+if(h==='hist')s+=tap(150,372,1,18)+tap(190,372,2,16);
+return phone(s,{al:'YouTube 首页示意图'})},
+ytsearch:()=>{let s=I('back',24,54,12,'#0f0f0f')+R(40,40,128,28,'#f2f2f2',14)+T(52,58,'搜索 YouTube',10.5,'#606060')+C(188,54,14,'#f2f2f2')+I('mic',188,54,15,'#0f0f0f');
+['太极拳 教学','黄梅戏 天仙配','八段锦 跟练','中文新闻 今天'].forEach((t,i)=>{s+=I('search',28,94+i*32,13,'#606060')+T(46,98+i*32,t,11.5,'#0f0f0f')});
+s+=R(10,236,200,168,'#e8eaed');[10,9,7].forEach((n,r)=>{const w=16,g=3,x0=110-(n*w+(n-1)*g)/2;for(let j=0;j<n;j++)s+=R(x0+j*(w+g),248+r*36,w,28,'#fff',4)});s+=R(60,356,100,28,'#fff',5);
+s+=tap(188,54,3,16);
+return phone(s,{navbg:'#e8eaed',al:'YouTube 搜索示意图'})},
+ytplay:h=>{let s=vid();
+if(['pause','full','cc'].includes(h))s+=R(10,34,200,113,'rgba(0,0,0,.42)')+C(110,90,17,'rgba(0,0,0,.45)')+I('pause',110,90,18,'#fff')+I('cc',164,48,16,'#fff')+I('gear',190,48,16,'#fff')+T(20,130,'3:12 / 15:40',8.5,'#fff')+I('full',192,127,14,'#fff')+R(16,138,188,3,'rgba(255,255,255,.4)')+R(16,138,64,3,'#ff0000')+C(80,139.5,4.5,'#ff0000');
+s+=T(18,170,'太极拳 24 式 完整教学',12,'#0f0f0f',700)+T(18,187,'12万次观看 · 1年前',9,'#606060');
+s+=C(30,214,11,'#c7a4e6')+T(30,218,'太',10,'#fff',700,'middle')+T(46,212,'太极老师',10.5,'#0f0f0f',600)+T(46,226,'8.6万位订阅者',7.5,'#606060');
+s+=R(102,203,40,24,'#fff',12,'stroke="#ccc"')+T(122,219,'加入',10.5,'#0f0f0f',600,'middle')+R(148,203,52,24,'#0f0f0f',12)+T(174,219,'订阅',10.5,'#fff',600,'middle');
+s+=R(18,256,80,46,'#c4d3de',6)+T(106,272,'八段锦 跟练版',10.5,'#0f0f0f',600)+T(106,288,'养生频道',8.5,'#606060')+R(18,312,80,46,'#e2cfb5',6)+T(106,328,'黄梅戏 选段',10.5,'#0f0f0f',600)+T(106,344,'戏曲频道',8.5,'#606060');
+if(h==='pause')s+=tap(46,64,1,13)+tap(110,90,2,21);
+if(h==='full')s+=tap(46,64,1,13)+tap(192,127,2,13);
+if(h==='cc')s+=tap(46,64,1,13)+tap(190,48,2,13);
+if(h==='sub')s+=box(146,201,56,28,1)+no(104,205,36,20)+T(122,244,'要钱，别点',9.5,RED,700,'middle');
+return phone(s,{al:'YouTube 播放示意图'})},
+ytcc:()=>{let s=vid()+R(10,10,200,420,'rgba(0,0,0,.45)')+R(10,226,200,190,'#fff',16)+R(96,234,28,4,'#ccc',2);
+[['画质','自动 (720p)','gear'],['字幕','关闭','cc'],['播放速度','正常','play'],['其他设置','','dots']].forEach(([a,b,ic],i)=>{const y=268+i*34;s+=I(ic,30,y-4,15,'#0f0f0f')+T(46,y,a,12,'#0f0f0f',500)+T(196,y,b,10.5,'#606060',400,'end')});
+s+=box(16,284,188,32,3);
+return phone(s,{al:'YouTube 设置菜单示意图'})},
+ytad:()=>{let s=R(10,34,200,113,'#3d6fb6')+C(56,82,26,'#8fb7ea')+R(44,70,24,30,'#fff',4)+T(140,88,'新款保健品',14,'#fff',700,'middle')+R(18,128,28,13,'#f5c518',3)+T(32,138,'广告',8.5,'#000',700,'middle')+T(52,138,'0:05',8.5,'#fff');
+s+=R(148,104,54,28,'rgba(0,0,0,.72)',4,'stroke="rgba(255,255,255,.5)"')+T(168,122,'跳过',11,'#fff',600,'middle')+I('play',192,118,10,'#fff');
+s+=R(10,147,200,44,'#f7f7f7')+T(18,173,'赞助商广告',9.5,'#606060')+R(130,157,70,24,'#065fd4',12)+T(165,173,'立即安装',10,'#fff',600,'middle');
+s+=T(18,214,'太极拳 24 式 完整教学',12,'#0f0f0f',700)+T(18,231,'12万次观看 · 1年前',9,'#606060')+R(18,252,80,46,'#c4d3de',6)+T(106,268,'八段锦 跟练版',10.5,'#0f0f0f',600)+R(18,308,80,46,'#e2cfb5',6)+T(106,324,'黄梅戏 选段',10.5,'#0f0f0f',600);
+s+=box(144,100,62,36,1)+no(134,160,62,18);
+return phone(s,{al:'YouTube 广告示意图'})},
+sos:()=>{let s=T(110,84,'紧急求救',18,'#fff',700,'middle')+C(110,184,60,'rgba(255,255,255,.14)')+C(110,184,46,'rgba(255,255,255,.18)')+T(110,204,'5',56,'#fff',700,'middle')+T(110,276,'即将拨打 911',13,'#fff',700,'middle')+T(110,296,'并向紧急联系人分享位置',10,'#ffd9d6',400,'middle');
+s+=R(40,334,140,40,'#fff',20)+T(110,359,'取消',13,'#b3261e',700,'middle')+box(36,330,148,48,4);
+return phone(s,{bg:'#b3261e',dark:true,al:'紧急求救示意图'})}
+};
+for(const el of document.querySelectorAll('.ph[data-m]')){const f=M[el.dataset.m];if(f)el.innerHTML=f(el.dataset.hl||'')}
+try{const k='phone-manual-checks',st=JSON.parse(localStorage.getItem(k)||'{}');for(const c of document.querySelectorAll('.check input')){c.checked=!!st[c.id];c.addEventListener('change',()=>{st[c.id]=c.checked;try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}})}}catch(e){}
+}
+</script>
+</body>
+</html>
