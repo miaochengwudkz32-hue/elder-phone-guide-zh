@@ -1,6 +1,8 @@
 # 老人手机使用手册（Pixel · 普通话）
 
 > A Mandarin phone manual for elderly Chinese speakers in the US who don't read English. It covers a Google Pixel phone, WeChat, Google Messages, ChatGPT and YouTube, with annotated screenshots, scam warnings and a setup checklist for family members. It was written with AI assistance (Claude), then every step was checked on a real Pixel 8a (Android 16) in December 2026.
+>
+> **Read online:** https://miaochengwudkz32-hue.github.io/elder-phone-guide-zh/
 
 ## 这是什么
 
@@ -25,7 +27,7 @@
 
 ## 怎么用
 
-- **在线看**：打开 `index.html`。
+- **在线看**：<https://miaochengwudkz32-hue.github.io/elder-phone-guide-zh/>（手机上也能看）。
 - **打印**：用 `手机使用手册-电子版.pdf`，或者在浏览器里打开 `index.html` 直接打印。版面按 Letter 纸设计，建议彩色、单面、胶圈装订。
 - **改成自己家的**：第 11 章和紧急求助卡片上的英文地址、家人电话都留了空，请家人手写填上。
 
